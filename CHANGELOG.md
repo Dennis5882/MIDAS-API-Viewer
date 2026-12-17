@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased (0.1.0)
+## 0.1.0 (2026-12-18)
 
+Release notes: [docs/release_notes/v0.1.0.md](docs/release_notes/v0.1.0.md)
+
+- Start page: MIDAS API basics, how to use the viewer, endpoint counts per API area (click to filter);
+  the title returns to it.
 - Offline endpoint search (URI, key, title, variant values) with area filters and legacy toggle.
 - Chapter list grouped by API area; chapters render offline with tables and code.
 - Endpoint detail with official article links (opened in the browser) and in-app links to the
   documenting chapter section.
-- Interface in Korean, English, Traditional Chinese and Simplified Chinese.
+- Interface in Korean, English, Traditional Chinese and Simplified Chinese; the first launch follows the
+  Windows language and the chosen language is remembered.
+- About dialog: version, author, source and data repositories, official manual link.
 - Data synced from Dennis5882/MIDAS-API at build time; the source commit is shown in the title bar.

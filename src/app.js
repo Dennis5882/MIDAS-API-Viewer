@@ -12,40 +12,128 @@ const ID_PREFIX = "h-";
 
 const I18N = {
   ko: {
+    "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
+    placeholder: "URI, Key, 제목 검색 (예: NODE, BEAMFORCE)", legacy: "Legacy 포함",
+    "meta.count": "엔드포인트 {n}개", "meta.limit": " · 상위 {limit}개 표시", "meta.idle": "엔드포인트 {n}개. 검색어를 입력하세요.",
+    "meta.dataFail": "data/site.json을 불러오지 못했습니다. 먼저 `npm run sync`를 실행하세요.",
+    empty: "일치하는 엔드포인트가 없습니다. URI 일부(예: <code>NODE</code>)나 Key로 검색해 보세요.",
+    only: "{lang} 전용", jpOnly: "JP 버전 전용", official: "공식 문서 {id} ↗", docs: "챕터:",
+    loadFail: "{file}을(를) 불러오지 못했습니다: {err}",
     unofficial: "비공식 참조본", language: "언어",
     "tab.results": "검색 결과", "tab.chapters": "챕터",
     "welcome.title": "MIDAS NX Open API JSON 매뉴얼",
-    "welcome.body": "왼쪽에서 엔드포인트 URI, Key, 제목을 영어로 검색하거나 챕터를 고르세요. 인터넷 없이 동작하며, 공식 원문 링크는 브라우저로 열립니다.",
+    "welcome.body": "MIDAS Civil NX · Gen NX를 REST API(JSON)로 다루는 Endpoint, Method, JSON 구조를 인터넷 없이 찾아보는 비공식 참조 뷰어입니다.",
+    "home.api": "MIDAS API 기본",
+    "home.gen": "Gen NX",
+    "home.civil": "Civil NX",
+    "home.headers": "요청 헤더",
+    "home.key": "NX 앱에서 발급받은 키",
+    "home.request": "요청 형식",
+    "home.requestBody": "Endpoint마다 GET·POST·PUT·DELETE 중 지원하는 Method가 정해져 있고, 바디는 JSON입니다. 자세한 구조는 각 챕터를 확인하세요.",
+    "home.how": "사용법",
+    "home.step1": "왼쪽 검색창에 URI, Key, 제목을 영어로 입력합니다. 예: <code>NODE</code>, <code>BEAMFORCE</code>. 단축키 <kbd>Ctrl</kbd>+<kbd>K</kbd>",
+    "home.step2": "결과를 누르면 Endpoint 상세와 해당 챕터 섹션이 열립니다. <b>챕터</b> 탭에서 매뉴얼 전체를 읽을 수도 있습니다.",
+    "home.step3": "<b>공식 문서 ↗</b> 링크는 브라우저에서 MIDAS 공식 매뉴얼을 엽니다. 정본은 항상 공식 문서입니다.",
+    "home.areas": "API 영역",
+    "home.count": "{n}개",
+    "home.back": "시작 화면으로",
+    "home.meta": "매뉴얼 데이터 {commit} · {date} · 챕터 {chapters}개 · Endpoint {endpoints}개",
     footer: `MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. 원문의 권리는 MIDASIT에 있습니다. 정본은 <a href="${OFFICIAL}">공식 매뉴얼</a>을 확인하세요.`,
     source: "데이터 {commit} · {date}",
     "group.DOC": "DOC", "group.DB": "DB · 모델 입력", "group.OPE": "OPE · 기능 실행", "group.VIEW": "VIEW · 화면",
     "group.POST": "POST · 해석 결과", "group.DESIGN": "설계 · 평가", "group.OTHER": "기타",
   },
   en: {
+    "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
+    placeholder: "Search URI, key or title (e.g. NODE, BEAMFORCE)", legacy: "Include legacy",
+    "meta.count": "{n} endpoints", "meta.count1": "{n} endpoint", "meta.limit": " · showing first {limit}", "meta.idle": "{n} endpoints indexed. Type to search.",
+    "meta.dataFail": "Could not load data/site.json. Run `npm run sync` first.",
+    empty: "No endpoint matches. Try a URI segment (e.g. <code>NODE</code>) or a key.",
+    only: "{lang} only", jpOnly: "JP version only", official: "Official article {id} ↗", docs: "Chapter:",
+    loadFail: "Could not load {file}: {err}",
     unofficial: "Unofficial", language: "Language",
     "tab.results": "Results", "tab.chapters": "Chapters",
     "welcome.title": "MIDAS NX Open API JSON manual",
-    "welcome.body": "Search an endpoint URI, key or title on the left, or pick a chapter. Works offline; official article links open in your browser.",
+    "welcome.body": "An unofficial offline viewer for the endpoints, methods and JSON structures used to drive MIDAS Civil NX and Gen NX through the REST API.",
+    "home.api": "MIDAS API basics",
+    "home.gen": "Gen NX",
+    "home.civil": "Civil NX",
+    "home.headers": "Request headers",
+    "home.key": "key issued in the NX app",
+    "home.request": "Requests",
+    "home.requestBody": "Each endpoint supports a fixed set of GET, POST, PUT and DELETE; bodies are JSON. See each chapter for the full structure.",
+    "home.how": "How to use",
+    "home.step1": "Type a URI, key or title in the search box on the left, e.g. <code>NODE</code> or <code>BEAMFORCE</code>. Shortcut <kbd>Ctrl</kbd>+<kbd>K</kbd>.",
+    "home.step2": "Pick a result to see the endpoint detail and its chapter section. Use the <b>Chapters</b> tab to read the whole manual.",
+    "home.step3": "<b>Official article ↗</b> links open the official MIDAS manual in your browser. The official article is always authoritative.",
+    "home.areas": "API areas",
+    "home.count": "{n}",
+    "home.back": "Back to start",
+    "home.meta": "Manual data {commit} · {date} · {chapters} chapters · {endpoints} endpoints",
     footer: `Unofficial reference compiled from the MIDAS online manual. Original content © MIDASIT. Check the <a href="${OFFICIAL}">official manual</a> for the authoritative text.`,
     source: "Data {commit} · {date}",
     "group.DOC": "DOC", "group.DB": "DB · Model input", "group.OPE": "OPE · Operations", "group.VIEW": "VIEW · Display",
     "group.POST": "POST · Results", "group.DESIGN": "Design · Rating", "group.OTHER": "Other",
   },
   "zh-TW": {
+    "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
+    placeholder: "搜尋 URI、Key 或標題（例：NODE、BEAMFORCE）", legacy: "顯示 Legacy",
+    "meta.count": "{n} 個端點", "meta.limit": " · 顯示前 {limit} 個", "meta.idle": "共 {n} 個端點，請輸入關鍵字搜尋。",
+    "meta.dataFail": "無法載入 data/site.json，請先執行 `npm run sync`。",
+    empty: "找不到符合的端點。請試試 URI 片段（例：<code>NODE</code>）或 Key。",
+    only: "僅 {lang}", jpOnly: "僅 JP 版", official: "官方文章 {id} ↗", docs: "章節：",
+    loadFail: "無法載入 {file}：{err}",
     unofficial: "非官方參考版", language: "語言",
     "tab.results": "搜尋結果", "tab.chapters": "章節",
     "welcome.title": "MIDAS NX Open API JSON 手冊",
-    "welcome.body": "在左側以英文搜尋端點 URI、Key 或標題，或選擇章節。可離線使用，官方文章連結會以瀏覽器開啟。",
+    "welcome.body": "非官方離線檢視器，可查詢以 REST API（JSON）操作 MIDAS Civil NX · Gen NX 時使用的端點、Method 與 JSON 結構。",
+    "home.api": "MIDAS API 基本資訊",
+    "home.gen": "Gen NX",
+    "home.civil": "Civil NX",
+    "home.headers": "請求標頭",
+    "home.key": "在 NX 程式中取得的金鑰",
+    "home.request": "請求格式",
+    "home.requestBody": "每個端點支援的 Method（GET、POST、PUT、DELETE）各不相同，主體為 JSON。完整結構請參閱各章節。",
+    "home.how": "使用方式",
+    "home.step1": "在左側搜尋框以英文輸入 URI、Key 或標題，例如 <code>NODE</code>、<code>BEAMFORCE</code>。快捷鍵 <kbd>Ctrl</kbd>+<kbd>K</kbd>",
+    "home.step2": "點選結果即可查看端點詳細資訊與對應章節段落。也可在<b>章節</b>分頁閱讀整份手冊。",
+    "home.step3": "<b>官方文章 ↗</b> 連結會以瀏覽器開啟 MIDAS 官方手冊。內容一律以官方文件為準。",
+    "home.areas": "API 類別",
+    "home.count": "{n} 個",
+    "home.back": "回到首頁",
+    "home.meta": "手冊資料 {commit} · {date} · {chapters} 個章節 · {endpoints} 個端點",
     footer: `本工具整理自 MIDAS 官方線上手冊，為非官方參考版，原文權利歸 MIDASIT 所有。正式內容請以<a href="${OFFICIAL}">官方手冊</a>為準。`,
     source: "資料 {commit} · {date}",
     "group.DOC": "DOC", "group.DB": "DB · 模型輸入", "group.OPE": "OPE · 功能操作", "group.VIEW": "VIEW · 顯示",
     "group.POST": "POST · 分析結果", "group.DESIGN": "設計 · 評估", "group.OTHER": "其他",
   },
   "zh-CN": {
+    "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
+    placeholder: "搜索 URI、Key 或标题（例：NODE、BEAMFORCE）", legacy: "显示 Legacy",
+    "meta.count": "{n} 个端点", "meta.limit": " · 显示前 {limit} 个", "meta.idle": "共 {n} 个端点，请输入关键词搜索。",
+    "meta.dataFail": "无法加载 data/site.json，请先运行 `npm run sync`。",
+    empty: "没有匹配的端点。请尝试 URI 片段（例：<code>NODE</code>）或 Key。",
+    only: "仅 {lang}", jpOnly: "仅 JP 版", official: "官方文章 {id} ↗", docs: "章节：",
+    loadFail: "无法加载 {file}：{err}",
     unofficial: "非官方参考版", language: "语言",
     "tab.results": "搜索结果", "tab.chapters": "章节",
     "welcome.title": "MIDAS NX Open API JSON 手册",
-    "welcome.body": "在左侧用英文搜索端点 URI、Key 或标题，或选择章节。可离线使用，官方文章链接会在浏览器中打开。",
+    "welcome.body": "非官方离线查看器，可查询通过 REST API（JSON）操作 MIDAS Civil NX · Gen NX 时使用的端点、Method 和 JSON 结构。",
+    "home.api": "MIDAS API 基本信息",
+    "home.gen": "Gen NX",
+    "home.civil": "Civil NX",
+    "home.headers": "请求头",
+    "home.key": "在 NX 软件中获取的密钥",
+    "home.request": "请求格式",
+    "home.requestBody": "每个端点支持的 Method（GET、POST、PUT、DELETE）各不相同，请求体为 JSON。完整结构请查看各章节。",
+    "home.how": "使用方法",
+    "home.step1": "在左侧搜索框中用英文输入 URI、Key 或标题，例如 <code>NODE</code>、<code>BEAMFORCE</code>。快捷键 <kbd>Ctrl</kbd>+<kbd>K</kbd>",
+    "home.step2": "点击结果即可查看端点详情和对应章节段落。也可以在<b>章节</b>标签页阅读整本手册。",
+    "home.step3": "<b>官方文章 ↗</b> 链接会在浏览器中打开 MIDAS 官方手册。内容一律以官方文档为准。",
+    "home.areas": "API 类别",
+    "home.count": "{n} 个",
+    "home.back": "返回首页",
+    "home.meta": "手册数据 {commit} · {date} · {chapters} 个章节 · {endpoints} 个端点",
     footer: `本工具整理自 MIDAS 官方在线手册，为非官方参考版，原文权利归 MIDASIT 所有。正式内容请以<a href="${OFFICIAL}">官方手册</a>为准。`,
     source: "数据 {commit} · {date}",
     "group.DOC": "DOC", "group.DB": "DB · 模型输入", "group.OPE": "OPE · 功能操作", "group.VIEW": "VIEW · 显示",
@@ -61,10 +149,14 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* not saved */ } },
 };
 
+const tr = (key, vars = {}) => Object.entries(vars).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), I18N[LANG][key] ?? I18N.en[key] ?? key);
+const METHOD_ORDER = ["GET", "POST", "PUT", "DELETE"];
+const methods = (ep) => [...ep.m].sort((a, b) => (METHOD_ORDER.indexOf(a) + 1 || 99) - (METHOD_ORDER.indexOf(b) + 1 || 99));
+
 let LANG = "ko";
 let DATA = null;
 let SOURCE = null;
-let current = { file: null, ep: null };
+let current = { file: null, ep: null, terms: [] };
 const prefixes = new Set();
 const rendered = new Map(); // file -> sanitized HTML
 
@@ -93,8 +185,15 @@ function applyLang(lang) {
   $("lang").value = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n] ?? ""; });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t[el.dataset.i18nHtml] ?? ""; });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t[el.dataset.i18nTitle] ?? ""; });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t[el.dataset.i18nPlaceholder] ?? ""; });
   renderSource();
   renderChapters();
+  renderHome();
+  runSearch();
+  // Re-render the endpoint header in place so the chapter keeps its scroll position.
+  const head = document.querySelector("#doc .endpoint");
+  if (head && current.ep) head.outerHTML = endpointHtml(current.ep, current.terms);
 }
 
 function renderSource() {
@@ -128,18 +227,18 @@ function runSearch() {
   const { terms, list } = search(DATA.endpoints, text, { prefixes, showLegacy: $("legacy").checked });
   const active = terms.length || prefixes.size;
   $("meta").textContent = active
-    ? `${fmt(list.length)} endpoint${list.length === 1 ? "" : "s"}${list.length > RESULT_LIMIT ? ` · showing first ${RESULT_LIMIT}` : ""}`
-    : `${fmt(DATA.endpoints.length)} endpoints indexed. Type to search.`;
+    ? tr(list.length === 1 && I18N[LANG]["meta.count1"] ? "meta.count1" : "meta.count", { n: fmt(list.length) }) + (list.length > RESULT_LIMIT ? tr("meta.limit", { limit: RESULT_LIMIT }) : "")
+    : tr("meta.idle", { n: fmt(DATA.endpoints.length) });
   if (!active) { $("results").innerHTML = ""; return; }
   $("results").innerHTML = list.length
     ? list.slice(0, RESULT_LIMIT).map((ep, i) => {
         const titles = [...new Set(visibleArticles(ep).map((a) => a.t))].slice(0, 3).join(" · ");
         return `<div class="result${current.ep === ep ? " active" : ""}" data-i="${i}">
-          <span class="uri">/${highlight(ep.e, terms)}</span>${ep.m.map((m) => `<span class="m">${esc(m)}</span>`).join("")}
+          <span class="uri">/${highlight(ep.e, terms)}</span>${methods(ep).map((m) => `<span class="m">${esc(m)}</span>`).join("")}
           ${ep.jp ? `<span class="m jp">JP</span>` : ""}
           <span class="t">${highlight(titles, terms)}</span></div>`;
       }).join("")
-    : `<div class="empty">No endpoint matches. Try a URI segment (e.g. <code>NODE</code>) or a key.</div>`;
+    : `<div class="empty">${tr("empty")}</div>`;
   $("results").onclick = (e) => {
     const card = e.target.closest(".result");
     if (!card) return;
@@ -161,22 +260,73 @@ function endpointHtml(ep, terms) {
     }).join(" · ");
     const variants = a.v ? Object.entries(a.v).map(([k, vals]) => `<span class="key">${esc(k)} = ${vals.map(esc).join(" | ")}</span>`).join("") : "";
     return `<div class="art"><strong>${highlight(a.t, terms)}</strong>
-      ${a.l !== "en-us" ? `<span class="tag">${esc(a.l)} only</span>` : ""}${a.s === "legacy" ? ` <span class="tag">legacy</span>` : ""}
-      <div class="links"><a href="${esc(url)}" data-external>Official article ${esc(a.id)} ↗</a>${docs ? `<span>Docs: ${docs}</span>` : ""}</div>
+      ${a.l !== "en-us" ? `<span class="tag">${esc(tr("only", { lang: a.l }))}</span>` : ""}${a.s === "legacy" ? ` <span class="tag">legacy</span>` : ""}
+      <div class="links"><a href="${esc(url)}" data-external>${esc(tr("official", { id: a.id }))}</a>${docs ? `<span>${esc(tr("docs"))} ${docs}</span>` : ""}</div>
       ${variants ? `<div class="keys">${variants}</div>` : ""}
       ${shown.length ? `<div class="keys">${shown.map((k) => `<span class="key${hits.includes(k) ? " hit" : ""}">${esc(k)}</span>`).join("")}${a.k.length > shown.length ? `<span class="key">+${a.k.length - shown.length}</span>` : ""}</div>` : ""}
     </div>`;
   }).join("");
   return `<div class="endpoint"><span class="uri">/${esc(ep.e)}</span>
-    ${ep.m.map((m) => `<span class="m key">${esc(m)}</span>`).join(" ")}${ep.jp ? ` <span class="tag">JP version only</span>` : ""}
+    ${methods(ep).map((m) => `<span class="m key">${esc(m)}</span>`).join(" ")}${ep.jp ? ` <span class="tag">${esc(tr("jpOnly"))}</span>` : ""}
     ${arts}</div>`;
 }
 
 async function showEndpoint(ep, terms) {
   current.ep = ep;
+  current.terms = terms;
   const first = visibleArticles(ep).flatMap((a) => a.d)[0] || ep.a.flatMap((a) => a.d)[0];
   const [file, anchor = ""] = (first || "").split("#");
   await openChapter(file || null, anchor, endpointHtml(ep, terms));
+}
+
+/* ---------- about ---------- */
+let APP_VERSION = "";
+window.__TAURI__?.app?.getVersion().then((v) => { APP_VERSION = v; renderAbout(); renderHome(); }).catch(() => {});
+
+function renderAbout() {
+  $("about-version").textContent = APP_VERSION ? `v${APP_VERSION}` : "-";
+  $("about-data").textContent = SOURCE?.commit ? `(${SOURCE.commit.slice(0, 7)} · ${SOURCE.date || ""})` : "";
+}
+
+/* ---------- start page ---------- */
+// API areas shown on the start page; each maps to one filter chip (DESIGN also covers RATING).
+const AREAS = [["DOC", "DOC"], ["DB", "DB"], ["OPE", "OPE"], ["VIEW", "VIEW"], ["POST", "POST"], ["DESIGN", "DESIGN RATING"]];
+
+function renderHome() {
+  if (!DATA) { $("areas").innerHTML = ""; $("home-meta").textContent = ""; return; }
+  const t = I18N[LANG];
+  const counts = {};
+  for (const ep of DATA.endpoints) {
+    const seg = ep.e.split("/")[0].toUpperCase();
+    counts[seg] = (counts[seg] || 0) + 1;
+  }
+  $("areas").innerHTML = AREAS.map(([group, chip]) => {
+    const n = chip.split(" ").reduce((sum, p) => sum + (counts[p] || 0), 0);
+    return `<button class="area" data-chip="${esc(chip)}"><span class="area-name">${esc(t["group." + group])}</span>
+      <span class="area-count">${esc(tr("home.count", { n: fmt(n) }))}</span></button>`;
+  }).join("");
+  $("home-meta").textContent = (APP_VERSION ? `v${APP_VERSION} · ` : "") + (SOURCE?.commit
+    ? tr("home.meta", { commit: SOURCE.commit.slice(0, 7), date: SOURCE.date || "", chapters: fmt(DATA.chapters.length), endpoints: fmt(DATA.endpoints.length) })
+    : "");
+}
+
+function filterArea(chip) {
+  prefixes.clear();
+  chip.split(" ").forEach((p) => prefixes.add(p));
+  document.querySelectorAll("#filters .chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.prefix === chip));
+  selectTab("results");
+  runSearch();
+  $("q").focus();
+}
+
+function goHome() {
+  current = { file: null, ep: null, terms: [] };
+  $("doc").hidden = true;
+  $("doc").innerHTML = "";
+  $("welcome").hidden = false;
+  $("content").scrollTop = 0;
+  $("results").querySelectorAll(".result.active").forEach((el) => el.classList.remove("active"));
+  renderChapters();
 }
 
 /* ---------- chapters ---------- */
@@ -225,7 +375,7 @@ async function openChapter(file, anchor = "", header = "") {
     try {
       doc.innerHTML = header + (await chapterHtml(file));
     } catch (e) {
-      doc.innerHTML = header + `<p class="empty">Could not load ${esc(file)}: ${esc(e.message)}</p>`;
+      doc.innerHTML = header + `<p class="empty">${esc(tr("loadFail", { file, err: e.message }))}</p>`;
     }
     current.file = file;
   }
@@ -296,6 +446,17 @@ $("chapters").addEventListener("click", (e) => {
   openChapter(a.dataset.file);
 });
 $("doc").addEventListener("click", onDocClick);
+$("areas").addEventListener("click", (e) => {
+  const b = e.target.closest(".area");
+  if (b) filterArea(b.dataset.chip);
+});
+$("about-open").addEventListener("click", () => { renderAbout(); $("about").showModal(); });
+$("about").addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-external]");
+  if (a) { e.preventDefault(); openExternal(a.href); return; }
+  if (e.target === $("about")) $("about").close(); // click on the backdrop
+});
+$("home").addEventListener("click", (e) => { e.preventDefault(); goHome(); });
 document.querySelector(".bottom").addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
   if (a) { e.preventDefault(); openExternal(a.href); }
@@ -319,7 +480,8 @@ Promise.all([
     SOURCE = source;
     renderSource();
     renderChapters();
+    renderHome();
     runSearch();
     $("q").focus();
   })
-  .catch(() => { $("meta").textContent = "Could not load data/site.json. Run `npm run sync` first."; });
+  .catch(() => { $("meta").textContent = tr("meta.dataFail"); });

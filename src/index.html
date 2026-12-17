@@ -9,7 +9,7 @@
 <body>
 <header class="top">
   <div class="brand">
-    <span class="name">MIDAS API Manual</span>
+    <a href="#" class="name" id="home" data-i18n-title="home.back">MIDAS API Manual</a>
     <span class="tag" data-i18n="unofficial"></span>
   </div>
   <div class="source" id="source"></div>
@@ -21,13 +21,29 @@
       <option value="zh-CN">简体中文</option>
     </select>
   </label>
+  <button class="about-btn" id="about-open" data-i18n="about.button"></button>
 </header>
+
+<dialog class="about" id="about">
+  <h2>MIDAS API Manual Viewer</h2>
+  <p class="about-note" data-i18n="about.note"></p>
+  <dl>
+    <dt data-i18n="about.version"></dt><dd id="about-version">-</dd>
+    <dt data-i18n="about.author"></dt><dd><a href="https://github.com/Dennis5882" data-external>Dennis5882</a></dd>
+    <dt data-i18n="about.source"></dt><dd><a href="https://github.com/Dennis5882/MIDAS-API-Viewer" data-external>github.com/Dennis5882/MIDAS-API-Viewer</a></dd>
+    <dt data-i18n="about.data"></dt><dd><a href="https://github.com/Dennis5882/MIDAS-API" data-external>github.com/Dennis5882/MIDAS-API</a> <span id="about-data"></span></dd>
+    <dt data-i18n="about.web"></dt><dd><a href="https://dennis5882.github.io/MIDAS-API/" data-external>dennis5882.github.io/MIDAS-API</a></dd>
+    <dt data-i18n="about.official"></dt><dd><a href="https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual" data-external>MIDAS API Online Manual</a></dd>
+    <dt data-i18n="about.license"></dt><dd data-i18n="about.licenseText"></dd>
+  </dl>
+  <form method="dialog"><button data-i18n="about.close"></button></form>
+</dialog>
 
 <main class="layout">
   <aside class="side">
     <div class="searchbox">
       <input id="q" type="search" autocomplete="off" spellcheck="false"
-             placeholder="Search URI, key or title (e.g. NODE, BEAMFORCE, ELEM_LIST)">
+             data-i18n-placeholder="placeholder">
       <div class="filters" id="filters">
         <button class="chip" data-prefix="DB" aria-pressed="false">DB</button>
         <button class="chip" data-prefix="OPE" aria-pressed="false">OPE</button>
@@ -35,7 +51,7 @@
         <button class="chip" data-prefix="VIEW" aria-pressed="false">VIEW</button>
         <button class="chip" data-prefix="POST" aria-pressed="false">POST</button>
         <button class="chip" data-prefix="DESIGN RATING" aria-pressed="false">DESIGN</button>
-        <label class="legacy"><input type="checkbox" id="legacy"> legacy</label>
+        <label class="legacy"><input type="checkbox" id="legacy"> <span data-i18n="legacy"></span></label>
       </div>
     </div>
     <nav class="tabs" role="tablist">
@@ -50,7 +66,30 @@
   <section class="content" id="content">
     <div class="welcome" id="welcome">
       <h1 data-i18n="welcome.title"></h1>
-      <p data-i18n="welcome.body"></p>
+      <p class="lead" data-i18n="welcome.body"></p>
+
+      <h2 data-i18n="home.api"></h2>
+      <dl class="api-basics">
+        <dt>Base URL</dt>
+        <dd><code>https://moa-engineers.midasit.com:443/gen</code> <span data-i18n="home.gen"></span><br>
+            <code>https://moa-engineers.midasit.com:443/civil</code> <span data-i18n="home.civil"></span></dd>
+        <dt data-i18n="home.headers"></dt>
+        <dd><code>MAPI-Key: &lt;<span data-i18n="home.key"></span>&gt;</code><br>
+            <code>Content-Type: application/json</code></dd>
+        <dt data-i18n="home.request"></dt>
+        <dd data-i18n="home.requestBody"></dd>
+      </dl>
+
+      <h2 data-i18n="home.how"></h2>
+      <ol class="steps">
+        <li data-i18n-html="home.step1"></li>
+        <li data-i18n-html="home.step2"></li>
+        <li data-i18n-html="home.step3"></li>
+      </ol>
+
+      <h2 data-i18n="home.areas"></h2>
+      <div class="areas" id="areas"></div>
+      <p class="home-meta" id="home-meta"></p>
     </div>
     <article class="doc" id="doc" hidden></article>
   </section>
