@@ -12,12 +12,14 @@ const ID_PREFIX = "h-";
 
 const I18N = {
   ko: {
+    "label.official": "공식 문서", "label.chapter": "챕터", "label.keys": "Key", "label.variants": "변형",
+    "home.button": "시작 화면",
     "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
     placeholder: "URI, Key, 제목 검색 (예: NODE, BEAMFORCE)", legacy: "Legacy 포함",
     "meta.count": "엔드포인트 {n}개", "meta.limit": " · 상위 {limit}개 표시", "meta.idle": "엔드포인트 {n}개. 검색어를 입력하세요.",
     "meta.dataFail": "data/site.json을 불러오지 못했습니다. 먼저 `npm run sync`를 실행하세요.",
     empty: "일치하는 엔드포인트가 없습니다. URI 일부(예: <code>NODE</code>)나 Key로 검색해 보세요.",
-    only: "{lang} 전용", jpOnly: "JP 버전 전용", official: "공식 문서 {id} ↗", docs: "챕터:",
+    only: "{lang} 전용", jpOnly: "JP 버전 전용",
     loadFail: "{file}을(를) 불러오지 못했습니다: {err}",
     unofficial: "비공식 참조본", language: "언어",
     "tab.results": "검색 결과", "tab.chapters": "챕터",
@@ -44,12 +46,14 @@ const I18N = {
     "group.POST": "POST · 해석 결과", "group.DESIGN": "설계 · 평가", "group.OTHER": "기타",
   },
   en: {
+    "label.official": "Official article", "label.chapter": "Chapter", "label.keys": "Keys", "label.variants": "Variants",
+    "home.button": "Home",
     "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
     placeholder: "Search URI, key or title (e.g. NODE, BEAMFORCE)", legacy: "Include legacy",
     "meta.count": "{n} endpoints", "meta.count1": "{n} endpoint", "meta.limit": " · showing first {limit}", "meta.idle": "{n} endpoints indexed. Type to search.",
     "meta.dataFail": "Could not load data/site.json. Run `npm run sync` first.",
     empty: "No endpoint matches. Try a URI segment (e.g. <code>NODE</code>) or a key.",
-    only: "{lang} only", jpOnly: "JP version only", official: "Official article {id} ↗", docs: "Chapter:",
+    only: "{lang} only", jpOnly: "JP version only",
     loadFail: "Could not load {file}: {err}",
     unofficial: "Unofficial", language: "Language",
     "tab.results": "Results", "tab.chapters": "Chapters",
@@ -76,12 +80,14 @@ const I18N = {
     "group.POST": "POST · Results", "group.DESIGN": "Design · Rating", "group.OTHER": "Other",
   },
   "zh-TW": {
+    "label.official": "官方文章", "label.chapter": "章節", "label.keys": "Key", "label.variants": "變體",
+    "home.button": "首頁",
     "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
     placeholder: "搜尋 URI、Key 或標題（例：NODE、BEAMFORCE）", legacy: "顯示 Legacy",
     "meta.count": "{n} 個端點", "meta.limit": " · 顯示前 {limit} 個", "meta.idle": "共 {n} 個端點，請輸入關鍵字搜尋。",
     "meta.dataFail": "無法載入 data/site.json，請先執行 `npm run sync`。",
     empty: "找不到符合的端點。請試試 URI 片段（例：<code>NODE</code>）或 Key。",
-    only: "僅 {lang}", jpOnly: "僅 JP 版", official: "官方文章 {id} ↗", docs: "章節：",
+    only: "僅 {lang}", jpOnly: "僅 JP 版",
     loadFail: "無法載入 {file}：{err}",
     unofficial: "非官方參考版", language: "語言",
     "tab.results": "搜尋結果", "tab.chapters": "章節",
@@ -108,12 +114,14 @@ const I18N = {
     "group.POST": "POST · 分析結果", "group.DESIGN": "設計 · 評估", "group.OTHER": "其他",
   },
   "zh-CN": {
+    "label.official": "官方文章", "label.chapter": "章节", "label.keys": "Key", "label.variants": "变体",
+    "home.button": "首页",
     "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
     placeholder: "搜索 URI、Key 或标题（例：NODE、BEAMFORCE）", legacy: "显示 Legacy",
     "meta.count": "{n} 个端点", "meta.limit": " · 显示前 {limit} 个", "meta.idle": "共 {n} 个端点，请输入关键词搜索。",
     "meta.dataFail": "无法加载 data/site.json，请先运行 `npm run sync`。",
     empty: "没有匹配的端点。请尝试 URI 片段（例：<code>NODE</code>）或 Key。",
-    only: "仅 {lang}", jpOnly: "仅 JP 版", official: "官方文章 {id} ↗", docs: "章节：",
+    only: "仅 {lang}", jpOnly: "仅 JP 版",
     loadFail: "无法加载 {file}：{err}",
     unofficial: "非官方参考版", language: "语言",
     "tab.results": "搜索结果", "tab.chapters": "章节",
@@ -234,8 +242,7 @@ function runSearch() {
     ? list.slice(0, RESULT_LIMIT).map((ep, i) => {
         const titles = [...new Set(visibleArticles(ep).map((a) => a.t))].slice(0, 3).join(" · ");
         return `<div class="result${current.ep === ep ? " active" : ""}" data-i="${i}">
-          <span class="uri">/${highlight(ep.e, terms)}</span>${methods(ep).map((m) => `<span class="m">${esc(m)}</span>`).join("")}
-          ${ep.jp ? `<span class="m jp">JP</span>` : ""}
+          <span class="uri">/${highlight(ep.e, terms)}</span><span class="ms">${methods(ep).map(esc).join(" ")}${ep.jp ? " · JP" : ""}</span>
           <span class="t">${highlight(titles, terms)}</span></div>`;
       }).join("")
     : `<div class="empty">${tr("empty")}</div>`;
@@ -256,18 +263,22 @@ function endpointHtml(ep, terms) {
     const shown = [...hits, ...rest.slice(0, Math.max(0, 24 - hits.length))];
     const docs = a.d.map((ref) => {
       const [file, anchor = ""] = ref.split("#");
-      return `<a href="#" data-file="${esc(file)}" data-anchor="${esc(anchor)}">${esc(file.replace(/\.md$/, ""))}</a>`;
-    }).join(" · ");
-    const variants = a.v ? Object.entries(a.v).map(([k, vals]) => `<span class="key">${esc(k)} = ${vals.map(esc).join(" | ")}</span>`).join("") : "";
-    return `<div class="art"><strong>${highlight(a.t, terms)}</strong>
-      ${a.l !== "en-us" ? `<span class="tag">${esc(tr("only", { lang: a.l }))}</span>` : ""}${a.s === "legacy" ? ` <span class="tag">legacy</span>` : ""}
-      <div class="links"><a href="${esc(url)}" data-external>${esc(tr("official", { id: a.id }))}</a>${docs ? `<span>${esc(tr("docs"))} ${docs}</span>` : ""}</div>
-      ${variants ? `<div class="keys">${variants}</div>` : ""}
-      ${shown.length ? `<div class="keys">${shown.map((k) => `<span class="key${hits.includes(k) ? " hit" : ""}">${esc(k)}</span>`).join("")}${a.k.length > shown.length ? `<span class="key">+${a.k.length - shown.length}</span>` : ""}</div>` : ""}
-    </div>`;
+      return `<a href="#" data-file="${esc(file)}" data-anchor="${esc(anchor)}">${esc(file.replace(/\.md$/, "").replace(/_/g, " "))}</a>`;
+    }).join(", ");
+    const variants = a.v ? Object.entries(a.v).map(([k, vals]) => `${esc(k)} = ${vals.map(esc).join(" | ")}`).join("<br>") : "";
+    const notes = [a.l !== "en-us" ? tr("only", { lang: a.l }) : "", a.s === "legacy" ? "legacy" : ""].filter(Boolean).join(" · ");
+    const keys = shown.map((k) => (hits.includes(k) ? `<span class="hit">${esc(k)}</span>` : esc(k))).join(", ")
+      + (a.k.length > shown.length ? ` <span class="more">+${a.k.length - shown.length}</span>` : "");
+    return `<div class="art"><span class="title">${highlight(a.t, terms)}</span>${notes ? `<span class="note">${esc(notes)}</span>` : ""}
+      <dl>
+        <dt>${esc(tr("label.official"))}</dt><dd><a href="${esc(url)}" data-external>${esc(a.id)} ↗</a></dd>
+        ${docs ? `<dt>${esc(tr("label.chapter"))}</dt><dd>${docs}</dd>` : ""}
+        ${variants ? `<dt>${esc(tr("label.variants"))}</dt><dd class="keys">${variants}</dd>` : ""}
+        ${shown.length ? `<dt>${esc(tr("label.keys"))}</dt><dd class="keys">${keys}</dd>` : ""}
+      </dl></div>`;
   }).join("");
-  return `<div class="endpoint"><span class="uri">/${esc(ep.e)}</span>
-    ${methods(ep).map((m) => `<span class="m key">${esc(m)}</span>`).join(" ")}${ep.jp ? ` <span class="tag">${esc(tr("jpOnly"))}</span>` : ""}
+  return `<div class="endpoint"><div class="head"><span class="uri">/${esc(ep.e)}</span>
+    <span class="ms">${methods(ep).map(esc).join(" · ")}${ep.jp ? ` · ${esc(tr("jpOnly"))}` : ""}</span></div>
     ${arts}</div>`;
 }
 
@@ -457,6 +468,7 @@ $("about").addEventListener("click", (e) => {
   if (e.target === $("about")) $("about").close(); // click on the backdrop
 });
 $("home").addEventListener("click", (e) => { e.preventDefault(); goHome(); });
+$("home-btn").addEventListener("click", goHome);
 document.querySelector(".bottom").addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
   if (a) { e.preventDefault(); openExternal(a.href); }

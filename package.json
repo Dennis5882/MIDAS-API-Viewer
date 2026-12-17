@@ -1,7 +1,7 @@
 {
   "name": "midas-api-viewer",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline desktop viewer for the unofficial MIDAS NX Open API JSON manual (Dennis5882/MIDAS-API).",
   "type": "module",
   "scripts": {

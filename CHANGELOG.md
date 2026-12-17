@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-12-18)
+
+Release notes: [docs/release_notes/v0.1.1.md](docs/release_notes/v0.1.1.md)
+
+- Flatter Windows-tool styling: plain result list, endpoint details as labelled rows, no pills or boxed keys.
+- Home button in the header.
+- Taller bottom notice bar.
+
 ## 0.1.0 (2026-12-18)
 
 Release notes: [docs/release_notes/v0.1.0.md](docs/release_notes/v0.1.0.md)
