@@ -1,0 +1,25 @@
+[package]
+name = "midas-api-viewer"
+version = "0.1.0"
+description = "Offline viewer for the unofficial MIDAS NX Open API JSON manual"
+edition = "2021"
+publish = false
+
+[lib]
+# The _lib suffix avoids a name clash with the binary on Windows.
+name = "midas_api_viewer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

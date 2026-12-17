@@ -1,0 +1,23 @@
+{
+  "name": "midas-api-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline desktop viewer for the unofficial MIDAS NX Open API JSON manual (Dennis5882/MIDAS-API).",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-data.mjs",
+    "check": "node scripts/check-data.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/plugin-opener": "^2.2.0",
+    "dompurify": "^3.2.0",
+    "marked": "^15.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}
