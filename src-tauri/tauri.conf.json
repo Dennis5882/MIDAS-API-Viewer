@@ -12,7 +12,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "MIDAS API Manual Viewer (Unofficial)",
+        "title": "MIDAS API Manual Viewer",
         "width": 1320,
         "height": 860,
         "minWidth": 900,

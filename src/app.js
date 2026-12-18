@@ -180,14 +180,14 @@ function openExternal(url) {
 }
 
 /* ---------- language ---------- */
+// First launch opens in Chinese: Traditional on Taiwan/Hong Kong/Macau Windows, Simplified
+// everywhere else. After that the language chosen in the menu is remembered.
+const DEFAULT_LANG = "zh-CN";
 function pickLang() {
   const saved = store.get("lang");
   if (saved && I18N[saved]) return saved;
-  const nav = (navigator.language || "ko").toLowerCase();
-  if (nav.startsWith("ko")) return "ko";
-  if (/^zh-(tw|hk|mo|hant)/.test(nav)) return "zh-TW";
-  if (nav.startsWith("zh")) return "zh-CN";
-  return nav.startsWith("en") ? "en" : "ko";
+  const nav = (navigator.language || "").toLowerCase();
+  return /^zh-(tw|hk|mo|hant)/.test(nav) ? "zh-TW" : DEFAULT_LANG;
 }
 
 function applyLang(lang) {

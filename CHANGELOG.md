@@ -7,6 +7,8 @@ Release notes: [docs/release_notes/v0.2.0.md](docs/release_notes/v0.2.0.md)
 - Windows 11-style menu bar (Home, View, Language, About) replaces the header buttons and the
   duplicate in-app title; tabs, language, version info, official manual and GitHub links are in the menus. Keyboard: Alt, arrows, Esc;
   shortcuts Alt+Home, Ctrl+K, Ctrl+1, Ctrl+2.
+- First launch defaults to Chinese (Traditional for zh-TW/HK/MO Windows, Simplified otherwise).
+- Window title is now `MIDAS API Manual Viewer`.
 - Header shows the viewer version and release date; clicking it (or About → Release notes) shows all
   release notes in the interface language. The manual data commit moves to the tooltip.
 
