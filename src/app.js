@@ -12,6 +12,7 @@ const ID_PREFIX = "h-";
 
 const I18N = {
   ko: {
+    "menu.view": "보기", "menu.help": "도움말", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "정보",
     "label.official": "공식 문서", "label.chapter": "챕터", "label.keys": "Key", "label.variants": "변형",
     "home.button": "시작 화면",
     "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
@@ -46,6 +47,7 @@ const I18N = {
     "group.POST": "POST · 해석 결과", "group.DESIGN": "설계 · 평가", "group.OTHER": "기타",
   },
   en: {
+    "menu.view": "View", "menu.help": "Help", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "About",
     "label.official": "Official article", "label.chapter": "Chapter", "label.keys": "Keys", "label.variants": "Variants",
     "home.button": "Home",
     "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
@@ -80,6 +82,7 @@ const I18N = {
     "group.POST": "POST · Results", "group.DESIGN": "Design · Rating", "group.OTHER": "Other",
   },
   "zh-TW": {
+    "menu.view": "檢視", "menu.help": "說明", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "關於",
     "label.official": "官方文章", "label.chapter": "章節", "label.keys": "Key", "label.variants": "變體",
     "home.button": "首頁",
     "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
@@ -114,6 +117,7 @@ const I18N = {
     "group.POST": "POST · 分析結果", "group.DESIGN": "設計 · 評估", "group.OTHER": "其他",
   },
   "zh-CN": {
+    "menu.view": "视图", "menu.help": "帮助", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "关于",
     "label.official": "官方文章", "label.chapter": "章节", "label.keys": "Key", "label.variants": "变体",
     "home.button": "首页",
     "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
@@ -190,7 +194,7 @@ function applyLang(lang) {
   LANG = lang;
   const t = I18N[lang];
   document.documentElement.lang = lang;
-  $("lang").value = lang;
+  document.querySelectorAll('[data-cmd="lang"]').forEach((b) => b.setAttribute("aria-checked", b.dataset.lang === lang));
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n] ?? ""; });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t[el.dataset.i18nHtml] ?? ""; });
   document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t[el.dataset.i18nTitle] ?? ""; });
@@ -204,12 +208,12 @@ function applyLang(lang) {
   if (head && current.ep) head.outerHTML = endpointHtml(current.ep, current.terms);
 }
 
+// Header: viewer version and release date; the manual data commit is in the tooltip.
 function renderSource() {
-  if (!SOURCE?.commit) { $("source").textContent = ""; return; }
-  $("source").textContent = I18N[LANG].source
-    .replace("{commit}", SOURCE.commit.slice(0, 7) + (SOURCE.dirty ? "+" : ""))
-    .replace("{date}", SOURCE.date || "");
-  $("source").title = `${SOURCE.repo} ${SOURCE.commit}`;
+  $("source").textContent = APP_VERSION ? `v${APP_VERSION}${APP_DATE ? ` · ${APP_DATE}` : ""}` : "";
+  $("source").title = SOURCE?.commit
+    ? I18N[LANG].source.replace("{commit}", SOURCE.commit.slice(0, 7) + (SOURCE.dirty ? "+" : "")).replace("{date}", SOURCE.date || "")
+    : "";
 }
 
 /* ---------- search ---------- */
@@ -292,10 +296,10 @@ async function showEndpoint(ep, terms) {
 
 /* ---------- about ---------- */
 let APP_VERSION = "";
-window.__TAURI__?.app?.getVersion().then((v) => { APP_VERSION = v; renderAbout(); renderHome(); }).catch(() => {});
+let APP_DATE = "";
 
 function renderAbout() {
-  $("about-version").textContent = APP_VERSION ? `v${APP_VERSION}` : "-";
+  $("about-version").textContent = APP_VERSION ? `v${APP_VERSION}${APP_DATE ? ` (${APP_DATE})` : ""}` : "-";
   $("about-data").textContent = SOURCE?.commit ? `(${SOURCE.commit.slice(0, 7)} · ${SOURCE.date || ""})` : "";
 }
 
@@ -461,35 +465,121 @@ $("areas").addEventListener("click", (e) => {
   const b = e.target.closest(".area");
   if (b) filterArea(b.dataset.chip);
 });
-$("about-open").addEventListener("click", () => { renderAbout(); $("about").showModal(); });
 $("about").addEventListener("click", (e) => {
   const a = e.target.closest("a[data-external]");
   if (a) { e.preventDefault(); openExternal(a.href); return; }
   if (e.target === $("about")) $("about").close(); // click on the backdrop
 });
 $("home").addEventListener("click", (e) => { e.preventDefault(); goHome(); });
-$("home-btn").addEventListener("click", goHome);
 document.querySelector(".bottom").addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
   if (a) { e.preventDefault(); openExternal(a.href); }
 });
-$("lang").addEventListener("change", (e) => { store.set("lang", e.target.value); applyLang(e.target.value); });
-document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey && e.key.toLowerCase() === "k") || (e.key === "/" && document.activeElement !== $("q"))) {
-    e.preventDefault();
-    $("q").focus();
-    $("q").select();
+
+/* ---------- menu bar ---------- */
+const menus = [...document.querySelectorAll("#menubar .menu")];
+let openMenu = null;
+let altAlone = false;
+
+const menuItems = (menu) => [...menu.querySelectorAll(".menu-pop button")];
+function closeMenus() {
+  menus.forEach((m) => {
+    m.querySelector(".menu-pop").hidden = true;
+    m.querySelector(".menu-title").setAttribute("aria-expanded", "false");
+  });
+  openMenu = null;
+}
+function showMenu(menu, focusFirst = false) {
+  closeMenus();
+  menu.querySelector(".menu-pop").hidden = false;
+  menu.querySelector(".menu-title").setAttribute("aria-expanded", "true");
+  openMenu = menu;
+  if (focusFirst) menuItems(menu)[0].focus();
+}
+function focusSearch() { $("q").focus(); $("q").select(); }
+function runCommand(b) {
+  closeMenus();
+  switch (b.dataset.cmd) {
+    case "home": goHome(); break;
+    case "search": focusSearch(); break;
+    case "results": selectTab("results"); break;
+    case "chapters": selectTab("chapters"); break;
+    case "lang": store.set("lang", b.dataset.lang); applyLang(b.dataset.lang); break;
+    case "url": openExternal(b.dataset.url); break;
+    case "about": renderAbout(); $("about").showModal(); break;
   }
+}
+
+menus.forEach((menu, i) => {
+  const title = menu.querySelector(".menu-title");
+  title.addEventListener("click", () => (openMenu === menu ? closeMenus() : showMenu(menu)));
+  // Like a native menu bar: once one menu is open, hovering another title switches to it.
+  title.addEventListener("mouseenter", () => { if (openMenu && openMenu !== menu) showMenu(menu); });
+  title.addEventListener("keydown", (e) => {
+    if (["ArrowDown", "Enter", " "].includes(e.key)) { e.preventDefault(); showMenu(menu, true); }
+    else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      menus[(i + (e.key === "ArrowRight" ? 1 : menus.length - 1)) % menus.length].querySelector(".menu-title").focus();
+    } else if (e.key === "Escape") { closeMenus(); title.blur(); }
+  });
+  menu.querySelector(".menu-pop").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) runCommand(b);
+  });
+  menu.querySelector(".menu-pop").addEventListener("keydown", (e) => {
+    const items = menuItems(menu);
+    const at = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(at + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+    } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      showMenu(menus[(i + (e.key === "ArrowRight" ? 1 : menus.length - 1)) % menus.length], true);
+    } else if (e.key === "Escape" || e.key === "Tab") {
+      e.preventDefault();
+      closeMenus();
+      title.focus();
+    }
+  });
+});
+document.addEventListener("pointerdown", (e) => { if (openMenu && !e.target.closest("#menubar")) closeMenus(); });
+window.addEventListener("blur", closeMenus);
+
+document.addEventListener("keydown", (e) => {
+  altAlone = e.key === "Alt" && !e.ctrlKey && !e.shiftKey;
+  if ((e.ctrlKey && e.key.toLowerCase() === "k") || (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {
+    e.preventDefault();
+    closeMenus();
+    focusSearch();
+  } else if (e.ctrlKey && (e.key === "1" || e.key === "2")) {
+    e.preventDefault();
+    selectTab(e.key === "1" ? "results" : "chapters");
+  } else if (e.altKey && e.key === "Home") {
+    e.preventDefault();
+    goHome();
+  }
+});
+// Pressing and releasing Alt alone moves focus to the menu bar, as in Windows apps.
+document.addEventListener("keyup", (e) => {
+  if (e.key === "Alt" && altAlone) {
+    e.preventDefault();
+    if (document.activeElement?.classList.contains("menu-title")) { closeMenus(); document.activeElement.blur(); }
+    else menus[0].querySelector(".menu-title").focus();
+  }
+  altAlone = false;
 });
 
 applyLang(pickLang());
 Promise.all([
   fetch("data/site.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   fetch("data/source.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  fetch("data/app.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
 ])
-  .then(([site, source]) => {
+  .then(([site, source, app]) => {
     DATA = site;
     SOURCE = source;
+    APP_VERSION = app?.version || "";
+    APP_DATE = app?.date || "";
     renderSource();
     renderChapters();
     renderHome();

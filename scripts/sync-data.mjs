@@ -4,7 +4,7 @@
 // Source repo path: $MIDAS_API_REPO, or ../MIDAS-API next to this project.
 // Everything written here is generated and gitignored; edit MIDAS-API instead.
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,6 +42,15 @@ const source = {
   files,
 };
 writeFileSync(join(data, "source.json"), JSON.stringify(source, null, 2) + "\n");
+
+// Viewer version and release date shown in the header. The date is the commit date of the
+// viewer checkout being built, so a tag build shows the date of its release commit.
+let releaseDate = null;
+try {
+  releaseDate = execFileSync("git", ["-C", root, "log", "-1", "--format=%cs"], { encoding: "utf8" }).trim() || null;
+} catch { /* not a git checkout */ }
+const app = { version: JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version, date: releaseDate };
+writeFileSync(join(data, "app.json"), JSON.stringify(app, null, 2) + "\n");
 
 const vendor = join(root, "src", "vendor");
 mkdirSync(vendor, { recursive: true });

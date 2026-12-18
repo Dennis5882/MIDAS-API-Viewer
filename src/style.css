@@ -46,23 +46,48 @@ mark { background: var(--mark); color: inherit; }
 button, select { font: inherit; color: var(--text); }
 
 /* buttons and inputs */
-.top-btn, .lang select, .about form button {
+.about form button {
   padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius);
   background: var(--panel); cursor: pointer;
 }
-.top-btn:hover, .about form button:hover { background: var(--hover); }
-.lang select { padding: 4px 8px; }
+.about form button:hover { background: var(--hover); }
 
 /* header / footer */
 .top {
   display: flex; align-items: center; gap: 10px;
-  padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
+  padding: 6px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: baseline; gap: 10px; }
 .brand .name { font-weight: 600; font-size: 15px; color: var(--text); }
 .brand .name:hover { text-decoration: none; color: var(--accent); }
 .tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.source { flex: 1; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.source { flex: 1; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* menu bar (Windows 11 style) */
+.menubar { display: flex; gap: 2px; margin-left: 14px; }
+.menu { position: relative; }
+.menu-title {
+  padding: 5px 10px; border: 0; border-radius: var(--radius); background: none; cursor: default;
+}
+.menu-title:hover, .menu-title:focus-visible { background: var(--hover); outline: none; }
+.menu-title[aria-expanded="true"] { background: var(--select); }
+.menu-pop {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; min-width: 250px; padding: 4px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .14), 0 1px 3px rgb(0 0 0 / .08);
+  animation: menu-in .12s ease-out;
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+.menu-pop button {
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 28px;
+  width: 100%; padding: 6px 10px 6px 30px; border: 0; border-radius: var(--radius);
+  background: none; text-align: left; cursor: default;
+}
+.menu-pop button:hover, .menu-pop button:focus-visible { background: var(--hover); outline: none; }
+.menu-pop button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 11px; color: var(--accent); }
+.menu-pop kbd { font: 12px var(--sans); color: var(--muted); }
+.menu-pop .sep { height: 1px; margin: 4px 8px; background: var(--line); }
+.menu-label { padding: 4px 10px 2px 30px; font-size: 12px; color: var(--muted); }
 .bottom {
   padding: 12px 20px; font-size: 13px; line-height: 1.5; color: var(--muted);
   background: var(--panel); border-top: 1px solid var(--line);

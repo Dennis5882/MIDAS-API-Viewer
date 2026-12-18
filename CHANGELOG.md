@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 (2026-12-18)
+
+Release notes: [docs/release_notes/v0.2.0.md](docs/release_notes/v0.2.0.md)
+
+- Menu bar (View, Help) in Windows 11 style replaces the header buttons; language, home, tabs,
+  official manual, GitHub links and About are in the menus. Keyboard: Alt, arrows, Esc;
+  shortcuts Alt+Home, Ctrl+K, Ctrl+1, Ctrl+2.
+- Header shows the viewer version and release date; the manual data commit moves to the tooltip.
+
 ## 0.1.1 (2026-12-18)
 
 Release notes: [docs/release_notes/v0.1.1.md](docs/release_notes/v0.1.1.md)
