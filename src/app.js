@@ -1,6 +1,7 @@
 import { Marked } from "./vendor/marked.esm.js";
 import DOMPurify from "./vendor/purify.es.mjs";
 import { createSlugger, HEADING_ID_RE } from "./slug.js";
+import { resolveManualLink } from "./links.js";
 import { search } from "./search.js";
 
 const REPO_BLOB = "https://github.com/Dennis5882/MIDAS-API/blob/main";
@@ -13,7 +14,7 @@ const ID_PREFIX = "h-";
 const I18N = {
   ko: {
     "menu.notes": "릴리스 노트", "notes.tip": "클릭하면 릴리스 노트",
-    "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)", "home.start": "검색 시작", "splitter.tip": "드래그해서 너비 조절 · 더블클릭하면 원래대로",
+    "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)", "home.start": "검색 시작", "body.translated": "번역본입니다. 정본은 한국어 원문입니다.", "body.toOriginal": "원문(한국어) 보기", "body.original": "한국어 원문입니다.", "body.toTranslated": "번역본 보기", "splitter.tip": "드래그해서 너비 조절 · 더블클릭하면 원래대로",
     "label.official": "공식 문서", "label.chapter": "챕터", "label.keys": "Key", "label.variants": "변형",
     "home.button": "시작 화면",
     "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
@@ -48,7 +49,7 @@ const I18N = {
   },
   en: {
     "menu.notes": "Release notes", "notes.tip": "Click for release notes",
-    "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)", "home.start": "Start searching", "splitter.tip": "Drag to resize · double-click to reset",
+    "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)", "home.start": "Start searching", "body.translated": "Translated from the Korean original, which is authoritative.", "body.toOriginal": "View original (Korean)", "body.original": "Showing the Korean original.", "body.toTranslated": "View English translation", "splitter.tip": "Drag to resize · double-click to reset",
     "label.official": "Official article", "label.chapter": "Chapter", "label.keys": "Keys", "label.variants": "Variants",
     "home.button": "Home",
     "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
@@ -83,7 +84,7 @@ const I18N = {
   },
   "zh-TW": {
     "menu.notes": "版本說明", "notes.tip": "點選查看版本說明",
-    "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)", "home.start": "開始搜尋", "splitter.tip": "拖曳調整寬度 · 按兩下還原",
+    "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)", "home.start": "開始搜尋", "body.translated": "本章為譯文，以韓文原文為準。", "body.toOriginal": "查看原文（韓文）", "body.original": "目前為韓文原文。", "body.toTranslated": "查看中文譯文", "splitter.tip": "拖曳調整寬度 · 按兩下還原",
     "label.official": "官方文章", "label.chapter": "章節", "label.keys": "Key", "label.variants": "變體",
     "home.button": "首頁",
     "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
@@ -118,7 +119,7 @@ const I18N = {
   },
   "zh-CN": {
     "menu.notes": "版本说明", "notes.tip": "点击查看版本说明",
-    "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)", "home.start": "开始搜索", "splitter.tip": "拖动调整宽度 · 双击还原",
+    "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)", "home.start": "开始搜索", "body.translated": "本章为译文，以韩文原文为准。", "body.toOriginal": "查看原文（韩文）", "body.original": "当前为韩文原文。", "body.toTranslated": "查看中文译文", "splitter.tip": "拖动调整宽度 · 双击还原",
     "label.official": "官方文章", "label.chapter": "章节", "label.keys": "Key", "label.variants": "变体",
     "home.button": "首页",
     "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
@@ -170,7 +171,7 @@ let DATA = null;
 let SOURCE = null;
 let current = { file: null, ep: null, terms: [] };
 const prefixes = new Set();
-const rendered = new Map(); // file -> sanitized HTML
+const rendered = new Map(); // "<lang>/<file>" (lang "" = canonical) -> sanitized HTML
 
 /* ---------- external links ---------- */
 function openExternal(url) {
@@ -203,10 +204,12 @@ function applyLang(lang) {
   renderChapters();
   renderHome();
   runSearch();
-  // Re-render the endpoint header in place so the chapter keeps its scroll position.
-  const head = document.querySelector("#doc .endpoint");
-  if (head && current.ep) head.outerHTML = endpointHtml(current.ep, current.terms);
   if (current.notes) showReleaseNotes();
+  else if (current.file) reopenChapter(false);
+  else if (current.ep) {
+    const head = document.querySelector("#doc .endpoint");
+    if (head) head.outerHTML = endpointHtml(current.ep, current.terms);
+  }
 }
 
 // Header: viewer version and release date; the manual data commit is in the tooltip.
@@ -399,9 +402,17 @@ function renderChapters() {
   $("chapters").innerHTML = html + (rest.length ? `<div class="group"><ul>${rest.map(item).join("")}</ul></div>` : "");
 }
 
-async function chapterHtml(file) {
-  if (rendered.has(file)) return rendered.get(file);
-  const res = await fetch(`data/manual/${encodeURIComponent(file)}`);
+/* ---------- chapter body language ---------- */
+// The body follows the interface language: docs/manual/<lang>/<file> when MIDAS-API has that
+// translation (source.json "translated"), else the canonical Korean chapter. ko is canonical.
+function bodyLang(file) {
+  return LANG !== "ko" && SOURCE?.translated?.[LANG]?.includes(file) ? LANG : "";
+}
+
+async function chapterHtml(file, lang = "") {
+  const key = lang + "/" + file;
+  if (rendered.has(key)) return rendered.get(key);
+  const res = await fetch(`data/manual/${lang ? lang + "/" : ""}${encodeURIComponent(file)}`);
   if (!res.ok) throw new Error(`${file}: ${res.status}`);
   const md = await res.text();
   const next = createSlugger();
@@ -415,11 +426,42 @@ async function chapterHtml(file) {
     },
   };
   const html = DOMPurify.sanitize(new Marked({ gfm: true, renderer }).parse(md));
-  rendered.set(file, html);
+  rendered.set(key, html);
   return html;
 }
 
-async function openChapter(file, anchor = "", header = "") {
+// One line above a chapter that has a translation for the interface language: say which
+// version is shown and offer the other one.
+function bodyNote(file, lang) {
+  if (lang) {
+    return `<p class="body-note">${esc(tr("body.translated"))} <a href="#" data-body="original">${esc(tr("body.toOriginal"))}</a></p>`;
+  }
+  if (bodyLang(file)) {
+    return `<p class="body-note">${esc(tr("body.original"))} <a href="#" data-body="translated">${esc(tr("body.toTranslated"))}</a></p>`;
+  }
+  return "";
+}
+
+// Id (without prefix) of the section heading at the top of the reading pane.
+function visibleAnchor() {
+  const top = $("content").getBoundingClientRect().top + 8;
+  let id = "";
+  for (const h of $("doc").querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]")) {
+    if (h.getBoundingClientRect().top > top) break;
+    id = h.id.slice(ID_PREFIX.length);
+  }
+  return id;
+}
+
+// Open the current chapter again (another language, or original/translation), keeping the
+// endpoint header and the section in view.
+function reopenChapter(original) {
+  const head = document.querySelector("#doc .endpoint");
+  const header = head && current.ep ? endpointHtml(current.ep, current.terms) : "";
+  openChapter(current.file, visibleAnchor(), header, { original, highlight: false });
+}
+
+async function openChapter(file, anchor = "", header = "", { original = false, highlight = true } = {}) {
   current.notes = false;
   $("welcome").hidden = true;
   const doc = $("doc");
@@ -427,24 +469,27 @@ async function openChapter(file, anchor = "", header = "") {
   if (!file) {
     doc.innerHTML = header;
     current.file = null;
+    current.lang = "";
   } else {
+    const lang = original ? "" : bodyLang(file);
     try {
-      doc.innerHTML = header + (await chapterHtml(file));
+      doc.innerHTML = header + bodyNote(file, lang) + (await chapterHtml(file, lang));
     } catch (e) {
       doc.innerHTML = header + `<p class="empty">${esc(tr("loadFail", { file, err: e.message }))}</p>`;
     }
     current.file = file;
+    current.lang = lang;
   }
   renderChapters();
-  scrollToAnchor(anchor);
+  scrollToAnchor(anchor, highlight);
 }
 
-function scrollToAnchor(anchor) {
+function scrollToAnchor(anchor, highlight = true) {
   const doc = $("doc");
   doc.querySelectorAll(".target").forEach((el) => el.classList.remove("target"));
   const el = anchor ? document.getElementById(ID_PREFIX + decodeURIComponent(anchor)) : null;
   if (el) {
-    el.classList.add("target");
+    if (highlight) el.classList.add("target");
     el.scrollIntoView({ block: "start" });
   } else {
     $("content").scrollTop = 0;
@@ -458,14 +503,17 @@ function onDocClick(e) {
   if (!a) return;
   e.preventDefault();
   if (a.dataset.file) { openChapter(a.dataset.file, a.dataset.anchor || ""); return; }
+  if (a.dataset.body) { reopenChapter(a.dataset.body === "original"); return; }
   const href = a.getAttribute("href") || "";
   if (href.startsWith("#")) { scrollToAnchor(href.slice(1)); return; }
   if (/^(https?:|mailto:)/i.test(href)) { openExternal(href); return; }
-  const url = new URL(href, "https://repo.invalid/docs/manual/");
-  const name = decodeURIComponent(url.pathname.replace(/^\/docs\/manual\//, ""));
-  if (url.pathname.startsWith("/docs/manual/") && !name.includes("/") && SOURCE?.files?.includes(name)) {
-    openChapter(name, url.hash.slice(1));
+  // A translated file links inside its language folder and to canonical-only files with ../.
+  // Either way a chapter opens in the interface language when translated, else canonical.
+  const target = resolveManualLink(href, current.lang || "", current.file || "");
+  if (target && SOURCE?.files?.includes(target.file)) {
+    openChapter(target.file, target.anchor);
   } else {
+    const url = new URL(href, `https://repo.invalid/docs/manual/${current.lang ? current.lang + "/" : ""}`);
     openExternal(REPO_BLOB + url.pathname + url.hash);
   }
 }

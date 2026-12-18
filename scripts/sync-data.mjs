@@ -31,6 +31,19 @@ const files = readdirSync(manual, { withFileTypes: true })
   .map((d) => d.name);
 for (const f of files) cpSync(join(manual, f), join(data, "manual", f));
 
+// Translated chapter bodies: docs/manual/<lang>/<file> for every file site.json lists under
+// "translations". translation_memory.json and anything unlisted stay out of the app.
+const translations = JSON.parse(readFileSync(site, "utf8")).translations || {};
+const translated = {};
+for (const [lang, list] of Object.entries(translations)) {
+  if (!/^[a-z]{2}(-[A-Z]{2})?$/.test(lang)) continue;
+  const have = list.filter((f) => /^[^/\\]+\.md$/.test(f) && existsSync(join(manual, lang, f)));
+  if (!have.length) continue;
+  mkdirSync(join(data, "manual", lang), { recursive: true });
+  for (const f of have) cpSync(join(manual, lang, f), join(data, "manual", lang, f));
+  translated[lang] = have;
+}
+
 const git = (...args) => {
   try {
     return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
@@ -44,6 +57,7 @@ const source = {
   date: git("log", "-1", "--format=%cs"),
   dirty: Boolean(git("status", "--porcelain", "--", "docs/manual", "docs/index/site.json")),
   files,
+  translated,
 };
 writeFileSync(join(data, "source.json"), JSON.stringify(source, null, 2) + "\n");
 
@@ -74,6 +88,8 @@ cpSync(join(modules, "marked", "lib", "marked.esm.js"), join(vendor, "marked.esm
 cpSync(join(modules, "dompurify", "dist", "purify.es.mjs"), join(vendor, "purify.es.mjs"));
 
 console.log(
-  `Synced ${files.length} manual files and site.json from ${repo}` +
+  `Synced ${files.length} manual files` +
+    Object.entries(translated).map(([l, f]) => `, ${l} ${f.length}`).join("") +
+    ` and site.json from ${repo}` +
     (source.commit ? ` @ ${source.commit.slice(0, 7)} (${source.date})${source.dirty ? " + uncommitted changes" : ""}` : ""),
 );

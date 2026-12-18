@@ -8,9 +8,22 @@ import { anchorsOf, createSlugger } from "../src/slug.js";
 
 const dir = new URL("../src/data/manual/", import.meta.url);
 
+// Canonical chapters plus every translated folder (src/data/manual/<lang>/).
+const manualFiles = () => {
+  const out = [];
+  for (const d of readdirSync(dir, { withFileTypes: true })) {
+    if (d.isFile() && d.name.endsWith(".md")) out.push(new URL(d.name, dir));
+    else if (d.isDirectory()) {
+      const sub = new URL(d.name + "/", dir);
+      for (const f of readdirSync(sub)) if (f.endsWith(".md")) out.push(new URL(f, sub));
+    }
+  }
+  return out;
+};
+
 test("rendered heading ids equal reference anchors", { skip: !existsSync(dir) && "run npm run sync" }, () => {
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".md"))) {
-    const md = readFileSync(new URL(file, dir), "utf8");
+  for (const file of manualFiles()) {
+    const md = readFileSync(file, "utf8");
     const next = createSlugger();
     const ids = [];
     const renderer = {
@@ -20,6 +33,6 @@ test("rendered heading ids equal reference anchors", { skip: !existsSync(dir) &&
       },
     };
     new Marked({ gfm: true, renderer }).parse(md);
-    assert.deepEqual(ids, anchorsOf(md), file);
+    assert.deepEqual(ids, anchorsOf(md), file.pathname);
   }
 });

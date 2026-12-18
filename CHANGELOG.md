@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 (2026-12-18)
+
+Release notes: [docs/release_notes/v0.3.0.md](docs/release_notes/v0.3.0.md)
+
+- Chapter text in the interface language: en, zh-CN and zh-TW open docs/manual/<lang>/<file> from
+  MIDAS-API when listed in site.json `translations`, else the Korean original. A note above each
+  translated chapter links to the original (and back) at the same section.
+- Switching the language while reading reopens the chapter at the same section.
+- Links inside translated chapters resolve against their language folder; `../` links reach the
+  original files.
+- Sync copies the translations (not translation_memory.json); check verifies every translation,
+  endpoint anchor and manual link in every language.
+
 ## 0.2.2 (2026-12-18)
 
 Release notes: [docs/release_notes/v0.2.2.md](docs/release_notes/v0.2.2.md)
