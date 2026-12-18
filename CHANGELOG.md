@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 (2026-12-18)
+
+Release notes: [docs/release_notes/v0.2.1.md](docs/release_notes/v0.2.1.md)
+
+- Launch splash (`MIDAS API VIEWER`, about one second, skippable); window background matches it.
+- Resizable side list: drag the border, width remembered, double-click to reset.
+- Menu bar is a dark band; Home is a house icon at the left.
+- Start page as tiles: blue intro tile with a Start searching button, how-to tile, six API area tiles
+  (icon, endpoint count, click to filter), MIDAS API basics tile.
+- Segoe Fluent Icons in the menus; open-in-browser icon on external links.
+
 ## 0.2.0 (2026-12-18)
 
 Release notes: [docs/release_notes/v0.2.0.md](docs/release_notes/v0.2.0.md)

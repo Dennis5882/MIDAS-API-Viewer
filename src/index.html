@@ -7,18 +7,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-title"><span>MIDAS</span> <span>API</span> <span>VIEWER</span></div>
+  <div class="splash-ver" id="splash-ver"></div>
+  <div class="splash-bar"><i></i></div>
+</div>
 <header class="top">
   <nav class="menubar" id="menubar" role="menubar">
     <div class="menu">
-      <button class="menu-title" role="menuitem" data-cmd="home" data-i18n="home.button" data-i18n-title="menu.homeTip"></button>
+      <button class="menu-title home" role="menuitem" data-cmd="home" data-i18n-title="menu.homeTip"><i class="ico" aria-hidden="true">&#xE80F;</i></button>
     </div>
     <div class="menu">
       <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="menu.view"></button>
       <div class="menu-pop" role="menu" hidden>
-        <button role="menuitem" data-cmd="search"><span data-i18n="menu.search"></span><kbd>Ctrl+K</kbd></button>
+        <button role="menuitem" data-cmd="search"><i class="ico" aria-hidden="true">&#xE721;</i><span data-i18n="menu.search"></span><kbd>Ctrl+K</kbd></button>
         <div class="sep" role="separator"></div>
-        <button role="menuitem" data-cmd="results"><span data-i18n="tab.results"></span><kbd>Ctrl+1</kbd></button>
-        <button role="menuitem" data-cmd="chapters"><span data-i18n="tab.chapters"></span><kbd>Ctrl+2</kbd></button>
+        <button role="menuitem" data-cmd="results"><i class="ico" aria-hidden="true">&#xE8FD;</i><span data-i18n="tab.results"></span><kbd>Ctrl+1</kbd></button>
+        <button role="menuitem" data-cmd="chapters"><i class="ico" aria-hidden="true">&#xE8F1;</i><span data-i18n="tab.chapters"></span><kbd>Ctrl+2</kbd></button>
       </div>
     </div>
     <div class="menu">
@@ -33,14 +38,14 @@
     <div class="menu">
       <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="about.button"></button>
       <div class="menu-pop" role="menu" hidden>
-        <button role="menuitem" data-cmd="about"><span data-i18n="menu.about"></span></button>
-        <button role="menuitem" data-cmd="notes"><span data-i18n="menu.notes"></span></button>
+        <button role="menuitem" data-cmd="about"><i class="ico" aria-hidden="true">&#xE946;</i><span data-i18n="menu.about"></span></button>
+        <button role="menuitem" data-cmd="notes"><i class="ico" aria-hidden="true">&#xE81C;</i><span data-i18n="menu.notes"></span></button>
         <div class="sep" role="separator"></div>
-        <button role="menuitem" data-cmd="url" data-url="https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual"><span data-i18n="about.official"></span><kbd>↗</kbd></button>
-        <button role="menuitem" data-cmd="url" data-url="https://dennis5882.github.io/MIDAS-API/"><span data-i18n="about.web"></span><kbd>↗</kbd></button>
+        <button role="menuitem" data-cmd="url" data-url="https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual"><i class="ico" aria-hidden="true">&#xE82D;</i><span data-i18n="about.official"></span><kbd class="ext" aria-hidden="true">&#xE8A7;</kbd></button>
+        <button role="menuitem" data-cmd="url" data-url="https://dennis5882.github.io/MIDAS-API/"><i class="ico" aria-hidden="true">&#xE774;</i><span data-i18n="about.web"></span><kbd class="ext" aria-hidden="true">&#xE8A7;</kbd></button>
         <div class="sep" role="separator"></div>
-        <button role="menuitem" data-cmd="url" data-url="https://github.com/Dennis5882/MIDAS-API-Viewer"><span data-i18n="menu.source"></span><kbd>↗</kbd></button>
-        <button role="menuitem" data-cmd="url" data-url="https://github.com/Dennis5882/MIDAS-API"><span data-i18n="menu.data"></span><kbd>↗</kbd></button>
+        <button role="menuitem" data-cmd="url" data-url="https://github.com/Dennis5882/MIDAS-API-Viewer"><i class="ico" aria-hidden="true">&#xE943;</i><span data-i18n="menu.source"></span><kbd class="ext" aria-hidden="true">&#xE8A7;</kbd></button>
+        <button role="menuitem" data-cmd="url" data-url="https://github.com/Dennis5882/MIDAS-API"><i class="ico" aria-hidden="true">&#xE8B7;</i><span data-i18n="menu.data"></span><kbd class="ext" aria-hidden="true">&#xE8A7;</kbd></button>
       </div>
     </div>
   </nav>
@@ -85,33 +90,42 @@
     <div class="list" id="results"></div>
     <div class="list" id="chapters" hidden></div>
   </aside>
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-title="splitter.tip"></div>
 
   <section class="content" id="content">
     <div class="welcome" id="welcome">
-      <h1 data-i18n="welcome.title"></h1>
-      <p class="lead" data-i18n="welcome.body"></p>
+      <div class="tiles-top">
+        <section class="tile hero">
+          <h1 data-i18n="welcome.title"></h1>
+          <p class="lead" data-i18n="welcome.body"></p>
+          <button class="cmd hero-go" data-cmd="search"><span data-i18n="home.start"></span> <kbd>Ctrl+K</kbd> ›</button>
+        </section>
+        <section class="tile plain">
+          <h2 data-i18n="home.how"></h2>
+          <ol class="steps">
+            <li data-i18n-html="home.step1"></li>
+            <li data-i18n-html="home.step2"></li>
+            <li data-i18n-html="home.step3"></li>
+          </ol>
+        </section>
+      </div>
 
-      <h2 data-i18n="home.api"></h2>
-      <dl class="api-basics">
-        <dt>Base URL</dt>
-        <dd><code>https://moa-engineers.midasit.com:443/gen</code> <span data-i18n="home.gen"></span><br>
-            <code>https://moa-engineers.midasit.com:443/civil</code> <span data-i18n="home.civil"></span></dd>
-        <dt data-i18n="home.headers"></dt>
-        <dd><code>MAPI-Key: &lt;<span data-i18n="home.key"></span>&gt;</code><br>
-            <code>Content-Type: application/json</code></dd>
-        <dt data-i18n="home.request"></dt>
-        <dd data-i18n="home.requestBody"></dd>
-      </dl>
-
-      <h2 data-i18n="home.how"></h2>
-      <ol class="steps">
-        <li data-i18n-html="home.step1"></li>
-        <li data-i18n-html="home.step2"></li>
-        <li data-i18n-html="home.step3"></li>
-      </ol>
-
-      <h2 data-i18n="home.areas"></h2>
+      <h2 class="sr" data-i18n="home.areas"></h2>
       <div class="areas" id="areas"></div>
+
+      <section class="tile plain basics">
+        <h2 data-i18n="home.api"></h2>
+        <dl class="api-basics">
+          <dt>Base URL</dt>
+          <dd><code>https://moa-engineers.midasit.com:443/gen</code> <span data-i18n="home.gen"></span><br>
+              <code>https://moa-engineers.midasit.com:443/civil</code> <span data-i18n="home.civil"></span></dd>
+          <dt data-i18n="home.headers"></dt>
+          <dd><code>MAPI-Key: &lt;<span data-i18n="home.key"></span>&gt;</code><br>
+              <code>Content-Type: application/json</code></dd>
+          <dt data-i18n="home.request"></dt>
+          <dd data-i18n="home.requestBody"></dd>
+        </dl>
+      </section>
       <p class="home-meta" id="home-meta"></p>
     </div>
     <article class="doc" id="doc" hidden></article>

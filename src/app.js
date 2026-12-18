@@ -13,7 +13,7 @@ const ID_PREFIX = "h-";
 const I18N = {
   ko: {
     "menu.notes": "릴리스 노트", "notes.tip": "클릭하면 릴리스 노트",
-    "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)",
+    "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)", "home.start": "검색 시작", "splitter.tip": "드래그해서 너비 조절 · 더블클릭하면 원래대로",
     "label.official": "공식 문서", "label.chapter": "챕터", "label.keys": "Key", "label.variants": "변형",
     "home.button": "시작 화면",
     "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
@@ -48,7 +48,7 @@ const I18N = {
   },
   en: {
     "menu.notes": "Release notes", "notes.tip": "Click for release notes",
-    "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)",
+    "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)", "home.start": "Start searching", "splitter.tip": "Drag to resize · double-click to reset",
     "label.official": "Official article", "label.chapter": "Chapter", "label.keys": "Keys", "label.variants": "Variants",
     "home.button": "Home",
     "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
@@ -83,7 +83,7 @@ const I18N = {
   },
   "zh-TW": {
     "menu.notes": "版本說明", "notes.tip": "點選查看版本說明",
-    "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)",
+    "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)", "home.start": "開始搜尋", "splitter.tip": "拖曳調整寬度 · 按兩下還原",
     "label.official": "官方文章", "label.chapter": "章節", "label.keys": "Key", "label.variants": "變體",
     "home.button": "首頁",
     "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
@@ -118,7 +118,7 @@ const I18N = {
   },
   "zh-CN": {
     "menu.notes": "版本说明", "notes.tip": "点击查看版本说明",
-    "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)",
+    "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)", "home.start": "开始搜索", "splitter.tip": "拖动调整宽度 · 双击还原",
     "label.official": "官方文章", "label.chapter": "章节", "label.keys": "Key", "label.variants": "变体",
     "home.button": "首页",
     "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
@@ -309,6 +309,8 @@ function renderAbout() {
 /* ---------- start page ---------- */
 // API areas shown on the start page; each maps to one filter chip (DESIGN also covers RATING).
 const AREAS = [["DOC", "DOC"], ["DB", "DB"], ["OPE", "OPE"], ["VIEW", "VIEW"], ["POST", "POST"], ["DESIGN", "DESIGN RATING"]];
+// Segoe Fluent Icons glyph per area tile.
+const AREA_ICONS = { DOC: "\uE8A5", DB: "\uE80A", OPE: "\uE768", VIEW: "\uE7B3", POST: "\uE9D2", DESIGN: "\uE8FB" };
 
 function renderHome() {
   if (!DATA) { $("areas").innerHTML = ""; $("home-meta").textContent = ""; return; }
@@ -320,7 +322,8 @@ function renderHome() {
   }
   $("areas").innerHTML = AREAS.map(([group, chip]) => {
     const n = chip.split(" ").reduce((sum, p) => sum + (counts[p] || 0), 0);
-    return `<button class="area" data-chip="${esc(chip)}"><span class="area-name">${esc(t["group." + group])}</span>
+    return `<button class="area" data-chip="${esc(chip)}"><i class="ico" aria-hidden="true">${AREA_ICONS[group]}</i>
+      <span class="area-name">${esc(t["group." + group])}</span>
       <span class="area-count">${esc(tr("home.count", { n: fmt(n) }))}</span></button>`;
   }).join("");
   $("home-meta").textContent = (APP_VERSION ? `v${APP_VERSION} · ` : "") + (SOURCE?.commit
@@ -551,6 +554,9 @@ function runCommand(b) {
   }
 }
 
+// Buttons outside the menu bar that run a menu command (help icon, start page tile).
+document.querySelectorAll(".cmd[data-cmd]").forEach((b) => b.addEventListener("click", () => runCommand(b)));
+
 menus.forEach((menu, i) => {
   const title = menu.querySelector(".menu-title");
   const pop = popOf(menu);
@@ -619,6 +625,63 @@ document.addEventListener("keyup", (e) => {
   altAlone = false;
 });
 
+/* ---------- side pane width ---------- */
+// Drag the line between the list and the content; arrow keys work when it has focus,
+// double-click restores the default. The width is remembered.
+const SIDE_DEFAULT = 400, SIDE_MIN = 260;
+const layout = document.querySelector(".layout");
+const splitter = $("splitter");
+function setSide(w, save = true) {
+  const max = Math.max(SIDE_MIN, window.innerWidth - 420);
+  const px = Math.round(Math.min(max, Math.max(SIDE_MIN, w)));
+  layout.style.setProperty("--side-w", px + "px");
+  if (save) store.set("sideWidth", String(px));
+}
+setSide(Number(store.get("sideWidth")) || SIDE_DEFAULT, false);
+splitter.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  splitter.setPointerCapture(e.pointerId);
+  document.body.classList.add("resizing");
+  const left = layout.getBoundingClientRect().left;
+  const move = (ev) => setSide(ev.clientX - left, false);
+  const up = (ev) => {
+    setSide(ev.clientX - left);
+    document.body.classList.remove("resizing");
+    splitter.removeEventListener("pointermove", move);
+    splitter.removeEventListener("pointerup", up);
+  };
+  splitter.addEventListener("pointermove", move);
+  splitter.addEventListener("pointerup", up);
+});
+splitter.addEventListener("dblclick", () => setSide(SIDE_DEFAULT));
+splitter.addEventListener("keydown", (e) => {
+  const cur = document.querySelector(".side").getBoundingClientRect().width;
+  if (e.key === "ArrowLeft") setSide(cur - 20);
+  else if (e.key === "ArrowRight") setSide(cur + 20);
+  else if (e.key === "Home") setSide(SIDE_DEFAULT);
+  else return;
+  e.preventDefault();
+});
+window.addEventListener("resize", () => setSide(Number(store.get("sideWidth")) || SIDE_DEFAULT, false));
+
+/* ---------- splash ---------- */
+// Shown for about a second at launch while the data loads; any key or click skips it.
+const SPLASH_MIN = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1100;
+const splashStart = performance.now();
+let splashGone = false;
+function hideSplash() {
+  if (splashGone) return;
+  splashGone = true;
+  const el = $("splash");
+  el.classList.add("out");
+  setTimeout(() => el.remove(), 350);
+}
+function hideSplashSoon() {
+  setTimeout(hideSplash, Math.max(0, SPLASH_MIN - (performance.now() - splashStart)));
+}
+$("splash").addEventListener("pointerdown", hideSplash);
+document.addEventListener("keydown", hideSplash, { once: true });
+
 applyLang(pickLang());
 Promise.all([
   fetch("data/site.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
@@ -636,5 +699,7 @@ Promise.all([
     renderHome();
     runSearch();
     $("q").focus();
+    if (APP_VERSION) $("splash-ver").textContent = "v" + APP_VERSION;
+    hideSplashSoon();
   })
-  .catch(() => { $("meta").textContent = tr("meta.dataFail"); });
+  .catch(() => { $("meta").textContent = tr("meta.dataFail"); hideSplash(); });

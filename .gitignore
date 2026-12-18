@@ -10,3 +10,5 @@ src-tauri/gen/
 .env.*
 *.log
 .DS_Store
+# Local copies of built executables for sharing
+dist/
