@@ -1,6 +1,6 @@
 [package]
 name = "midas-api-viewer"
-version = "0.3.0"
+version = "0.3.1"
 description = "Offline viewer for the unofficial MIDAS NX Open API JSON manual"
 edition = "2021"
 publish = false

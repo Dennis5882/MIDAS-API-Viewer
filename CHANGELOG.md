@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 (2026-12-19)
+
+Release notes: [docs/release_notes/v0.3.1.md](docs/release_notes/v0.3.1.md)
+
+- The installer installs for all users in Program Files (NSIS perMachine) instead of the user's
+  AppData. Installing and updating ask for administrator approval.
+
 ## 0.3.0 (2026-12-18)
 
 Release notes: [docs/release_notes/v0.3.0.md](docs/release_notes/v0.3.0.md)
