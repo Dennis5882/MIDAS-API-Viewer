@@ -50,6 +50,9 @@ jobs:
       - run: npm run build
         env:
           MIDAS_API_REPO: ${{ github.workspace }}/MIDAS-API
+          # Signs the installer for the in-app updater (bundle.createUpdaterArtifacts).
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - uses: actions/upload-artifact@v4
         with:
           name: midas-api-viewer-windows
@@ -70,5 +73,22 @@ jobs:
           if (-not (Test-Path $notes)) { throw "Missing $notes" }
           $portable = "midas-api-viewer_${version}_x64.exe"
           Copy-Item src-tauri/target/release/midas-api-viewer.exe $portable
-          $installer = (Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1).FullName
-          gh release create $env:TAG --title "MIDAS API Manual Viewer $env:TAG" --notes-file $notes $installer $portable
+          # Installer under a name without spaces, so its download URL is predictable.
+          $built = (Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1).FullName
+          $installer = "midas-api-viewer_${version}_x64-setup.exe"
+          Copy-Item $built $installer
+          if (-not (Test-Path "$built.sig")) { throw "Missing updater signature $built.sig" }
+          # latest.json is what installed apps read (plugins.updater.endpoints: releases/latest/download).
+          $latest = [ordered]@{
+            version   = $version
+            notes     = "https://github.com/$env:GITHUB_REPOSITORY/releases/tag/$env:TAG"
+            pub_date  = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+            platforms = [ordered]@{
+              "windows-x86_64" = [ordered]@{
+                signature = (Get-Content "$built.sig" -Raw).Trim()
+                url       = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:TAG/$installer"
+              }
+            }
+          }
+          $latest | ConvertTo-Json -Depth 5 | Set-Content latest.json -Encoding utf8NoBOM
+          gh release create $env:TAG --title "MIDAS API Manual Viewer $env:TAG" --notes-file $notes $installer $portable latest.json

@@ -1,10 +1,12 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Main window: core defaults and opening official/reference links in the browser only.",
+  "description": "Main window: core defaults, opening official/reference links in the browser, and self-update from GitHub Releases (updater, restart).",
   "windows": ["main"],
   "permissions": [
     "core:default",
+    "updater:default",
+    "process:allow-restart",
     {
       "identifier": "opener:allow-open-url",
       "allow": [

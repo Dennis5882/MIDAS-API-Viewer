@@ -10,6 +10,10 @@ Release notes: [docs/release_notes/v0.3.0.md](docs/release_notes/v0.3.0.md)
 - Switching the language while reading reopens the chapter at the same section.
 - Links inside translated chapters resolve against their language folder; `../` links reach the
   original files.
+- Update check on launch and from About → Check for updates (Tauri updater, latest.json on the
+  newest release, signed installer). The installed app updates and restarts itself; the portable exe
+  opens the release page. Skip this version is remembered.
+- Release installer renamed to `midas-api-viewer_<ver>_x64-setup.exe`; releases also carry `latest.json`.
 - Sync copies the translations (not translation_memory.json); check verifies every translation,
   endpoint anchor and manual link in every language.
 

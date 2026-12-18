@@ -8,6 +8,7 @@ maintained at [Dennis5882/MIDAS-API](https://github.com/Dennis5882/MIDAS-API)
 - Read every manual chapter offline, with tables and examples rendered.
 - Official MIDAS articles and GitHub sources open in your browser.
 - Interface in 한국어 / English / 繁體中文 / 简体中文. Search terms stay in English.
+- Updates: the installed app checks GitHub Releases on launch and can update itself; the portable exe is told about new versions.
 - Chapter text follows the interface language when MIDAS-API has a translation (English, 繁體中文, 简体中文); the Korean original is one click away and is authoritative.
 
 > **Unofficial.** This tool is not made or endorsed by MIDASIT. The manual content is

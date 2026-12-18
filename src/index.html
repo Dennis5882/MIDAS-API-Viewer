@@ -39,6 +39,7 @@
       <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="about.button"></button>
       <div class="menu-pop" role="menu" hidden>
         <button role="menuitem" data-cmd="about"><i class="ico" aria-hidden="true">&#xE946;</i><span data-i18n="menu.about"></span></button>
+        <button role="menuitem" data-cmd="update"><i class="ico" aria-hidden="true">&#xE895;</i><span data-i18n="update.check"></span></button>
         <button role="menuitem" data-cmd="notes"><i class="ico" aria-hidden="true">&#xE81C;</i><span data-i18n="menu.notes"></span></button>
         <div class="sep" role="separator"></div>
         <button role="menuitem" data-cmd="url" data-url="https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual"><i class="ico" aria-hidden="true">&#xE82D;</i><span data-i18n="about.official"></span><kbd class="ext" aria-hidden="true">&#xE8A7;</kbd></button>
@@ -51,6 +52,8 @@
   </nav>
   <div class="source"><button class="version" id="source"></button></div>
 </header>
+
+<div class="update" id="update" role="status" aria-live="polite" hidden></div>
 
 <dialog class="about" id="about">
   <h2>MIDAS API Manual Viewer</h2>

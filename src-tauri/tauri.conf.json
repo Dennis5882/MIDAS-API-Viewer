@@ -24,8 +24,16 @@
       "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI3QTlFNjhBQjgzRjhGQUMKUldTc2p6KzRpdWFwSnlrSjlCY2wrclhpcWYybDNrUk5BT2FTZ3IvT2labTB5QzNsL3VWSFR1eDkK",
+      "endpoints": ["https://github.com/Dennis5882/MIDAS-API-Viewer/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": ["nsis"],
     "category": "DeveloperTool",
     "shortDescription": "Offline viewer for the unofficial MIDAS NX Open API JSON manual",

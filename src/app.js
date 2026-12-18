@@ -14,7 +14,7 @@ const ID_PREFIX = "h-";
 const I18N = {
   ko: {
     "menu.notes": "릴리스 노트", "notes.tip": "클릭하면 릴리스 노트",
-    "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)", "home.start": "검색 시작", "body.translated": "번역본입니다. 정본은 한국어 원문입니다.", "body.toOriginal": "원문(한국어) 보기", "body.original": "한국어 원문입니다.", "body.toTranslated": "번역본 보기", "splitter.tip": "드래그해서 너비 조절 · 더블클릭하면 원래대로",
+    "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)", "home.start": "검색 시작", "update.check": "업데이트 확인", "update.available": "새 버전 v{v}이 나왔습니다.", "update.install": "지금 업데이트", "update.download": "다운로드", "update.skip": "이 버전 건너뛰기", "update.later": "나중에", "update.downloading": "내려받는 중… {p}", "update.installing": "설치하는 중입니다. 잠시 후 다시 시작합니다.", "update.failed": "자동 업데이트에 실패했습니다.", "update.openPage": "다운로드 페이지 열기", "update.latest": "최신 버전입니다 (v{v}).", "update.checkFail": "업데이트를 확인하지 못했습니다. 인터넷 연결을 확인하세요.", "update.portable": "무설치 실행 파일은 새 파일을 받아 바꿔 주세요.", "body.translated": "번역본입니다. 정본은 한국어 원문입니다.", "body.toOriginal": "원문(한국어) 보기", "body.original": "한국어 원문입니다.", "body.toTranslated": "번역본 보기", "splitter.tip": "드래그해서 너비 조절 · 더블클릭하면 원래대로",
     "label.official": "공식 문서", "label.chapter": "챕터", "label.keys": "Key", "label.variants": "변형",
     "home.button": "시작 화면",
     "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
@@ -49,7 +49,7 @@ const I18N = {
   },
   en: {
     "menu.notes": "Release notes", "notes.tip": "Click for release notes",
-    "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)", "home.start": "Start searching", "body.translated": "Translated from the Korean original, which is authoritative.", "body.toOriginal": "View original (Korean)", "body.original": "Showing the Korean original.", "body.toTranslated": "View English translation", "splitter.tip": "Drag to resize · double-click to reset",
+    "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)", "home.start": "Start searching", "update.check": "Check for updates", "update.available": "Version v{v} is available.", "update.install": "Update now", "update.download": "Download", "update.skip": "Skip this version", "update.later": "Later", "update.downloading": "Downloading… {p}", "update.installing": "Installing. The app will restart shortly.", "update.failed": "The update could not be installed.", "update.openPage": "Open download page", "update.latest": "You're on the latest version (v{v}).", "update.checkFail": "Couldn't check for updates. Check your internet connection.", "update.portable": "For the portable exe, download the new file and replace the old one.", "body.translated": "Translated from the Korean original, which is authoritative.", "body.toOriginal": "View original (Korean)", "body.original": "Showing the Korean original.", "body.toTranslated": "View English translation", "splitter.tip": "Drag to resize · double-click to reset",
     "label.official": "Official article", "label.chapter": "Chapter", "label.keys": "Keys", "label.variants": "Variants",
     "home.button": "Home",
     "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
@@ -84,7 +84,7 @@ const I18N = {
   },
   "zh-TW": {
     "menu.notes": "版本說明", "notes.tip": "點選查看版本說明",
-    "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)", "home.start": "開始搜尋", "body.translated": "本章為譯文，以韓文原文為準。", "body.toOriginal": "查看原文（韓文）", "body.original": "目前為韓文原文。", "body.toTranslated": "查看中文譯文", "splitter.tip": "拖曳調整寬度 · 按兩下還原",
+    "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)", "home.start": "開始搜尋", "update.check": "檢查更新", "update.available": "新版本 v{v} 已推出。", "update.install": "立即更新", "update.download": "下載", "update.skip": "略過此版本", "update.later": "稍後", "update.downloading": "下載中… {p}", "update.installing": "正在安裝，稍後將重新啟動。", "update.failed": "無法自動更新。", "update.openPage": "開啟下載頁面", "update.latest": "目前已是最新版本（v{v}）。", "update.checkFail": "無法檢查更新，請確認網路連線。", "update.portable": "免安裝版請下載新檔案並取代舊檔案。", "body.translated": "本章為譯文，以韓文原文為準。", "body.toOriginal": "查看原文（韓文）", "body.original": "目前為韓文原文。", "body.toTranslated": "查看中文譯文", "splitter.tip": "拖曳調整寬度 · 按兩下還原",
     "label.official": "官方文章", "label.chapter": "章節", "label.keys": "Key", "label.variants": "變體",
     "home.button": "首頁",
     "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
@@ -119,7 +119,7 @@ const I18N = {
   },
   "zh-CN": {
     "menu.notes": "版本说明", "notes.tip": "点击查看版本说明",
-    "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)", "home.start": "开始搜索", "body.translated": "本章为译文，以韩文原文为准。", "body.toOriginal": "查看原文（韩文）", "body.original": "当前为韩文原文。", "body.toTranslated": "查看中文译文", "splitter.tip": "拖动调整宽度 · 双击还原",
+    "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)", "home.start": "开始搜索", "update.check": "检查更新", "update.available": "新版本 v{v} 已发布。", "update.install": "立即更新", "update.download": "下载", "update.skip": "跳过此版本", "update.later": "稍后", "update.downloading": "下载中… {p}", "update.installing": "正在安装，稍后将重新启动。", "update.failed": "无法自动更新。", "update.openPage": "打开下载页面", "update.latest": "当前已是最新版本（v{v}）。", "update.checkFail": "无法检查更新，请检查网络连接。", "update.portable": "免安装版请下载新文件并替换旧文件。", "body.translated": "本章为译文，以韩文原文为准。", "body.toOriginal": "查看原文（韩文）", "body.original": "当前为韩文原文。", "body.toTranslated": "查看中文译文", "splitter.tip": "拖动调整宽度 · 双击还原",
     "label.official": "官方文章", "label.chapter": "章节", "label.keys": "Key", "label.variants": "变体",
     "home.button": "首页",
     "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
@@ -204,6 +204,7 @@ function applyLang(lang) {
   renderChapters();
   renderHome();
   runSearch();
+  renderUpdate();
   if (current.notes) showReleaseNotes();
   else if (current.file) reopenChapter(false);
   else if (current.ep) {
@@ -602,6 +603,7 @@ function runCommand(b) {
     case "url": openExternal(b.dataset.url); break;
     case "about": renderAbout(); $("about").showModal(); break;
     case "notes": showReleaseNotes(); break;
+    case "update": checkUpdate(true); break;
   }
 }
 
@@ -733,6 +735,92 @@ function hideSplashSoon() {
 $("splash").addEventListener("pointerdown", hideSplash);
 document.addEventListener("keydown", hideSplash, { once: true });
 
+/* ---------- updates ---------- */
+// On launch (and from About → Check for updates) the updater plugin reads latest.json from the
+// newest GitHub release. The installed app downloads, installs and restarts itself; the portable
+// exe only says that a new version exists and opens the release page.
+const RELEASES = "https://github.com/Dennis5882/MIDAS-API-Viewer/releases/latest";
+let upd = { state: "", version: "", progress: "", update: null, kind: "portable" };
+
+async function installKind() {
+  try { return await window.__TAURI__.core.invoke("install_kind"); } catch { return "portable"; }
+}
+
+async function checkUpdate(manual = false) {
+  const updater = window.__TAURI__?.updater;
+  if (!updater) { if (manual) setUpdate({ state: "checkFail" }); return; }
+  if (["downloading", "installing"].includes(upd.state)) return;
+  try {
+    const update = await updater.check();
+    if (!update) { if (manual) setUpdate({ state: "latest", version: APP_VERSION }); return; }
+    if (!manual && store.get("skipVersion") === update.version) return;
+    setUpdate({ state: "available", version: update.version, update, kind: await installKind() });
+  } catch {
+    if (manual) setUpdate({ state: "checkFail" });
+  }
+}
+
+function setUpdate(patch) {
+  upd = { ...upd, ...patch };
+  renderUpdate();
+  if (upd.state === "latest") setTimeout(() => { if (upd.state === "latest") setUpdate({ state: "" }); }, 4000);
+}
+
+function renderUpdate() {
+  const box = $("update");
+  if (!box) return;
+  box.hidden = !upd.state;
+  if (!upd.state) { box.innerHTML = ""; return; }
+  const btn = (act, key, primary = false) => `<button data-upd="${act}"${primary ? ' class="primary"' : ""}>${esc(tr(key))}</button>`;
+  const close = `<button class="x" data-upd="close" aria-label="${esc(tr("about.close"))}">&#xE711;</button>`;
+  let text = "", actions = "";
+  switch (upd.state) {
+    case "available":
+      text = tr("update.available", { v: upd.version }) + (upd.kind === "installed" ? "" : " " + tr("update.portable"));
+      actions = (upd.kind === "installed" ? btn("install", "update.install", true) : btn("page", "update.download", true))
+        + btn("skip", "update.skip");
+      break;
+    case "downloading": text = tr("update.downloading", { p: upd.progress }); break;
+    case "installing": text = tr("update.installing"); break;
+    case "failed": text = tr("update.failed"); actions = btn("page", "update.openPage", true); break;
+    case "checkFail": text = tr("update.checkFail"); actions = btn("page", "update.openPage"); break;
+    case "latest": text = tr("update.latest", { v: upd.version }); break;
+  }
+  const busy = upd.state === "downloading" || upd.state === "installing";
+  box.innerHTML = `<p>${esc(text)}</p>${actions ? `<div class="acts">${actions}</div>` : ""}${busy ? "" : close}`;
+}
+
+async function installUpdate() {
+  const update = upd.update;
+  if (!update) return;
+  let total = 0, got = 0;
+  setUpdate({ state: "downloading", progress: "" });
+  try {
+    await update.downloadAndInstall((ev) => {
+      if (ev.event === "Started") total = ev.data.contentLength || 0;
+      else if (ev.event === "Progress") {
+        got += ev.data.chunkLength;
+        setUpdate({ progress: total ? Math.min(100, Math.round((got / total) * 100)) + "%" : (got / 1048576).toFixed(1) + " MB" });
+      } else if (ev.event === "Finished") setUpdate({ state: "installing" });
+    });
+    // Windows closes the app when the installer starts; relaunch covers the other cases.
+    await window.__TAURI__.process.relaunch();
+  } catch {
+    setUpdate({ state: "failed" });
+  }
+}
+
+$("update").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-upd]");
+  if (!b) return;
+  switch (b.dataset.upd) {
+    case "install": installUpdate(); break;
+    case "page": openExternal(RELEASES); setUpdate({ state: "" }); break;
+    case "skip": store.set("skipVersion", upd.version); setUpdate({ state: "" }); break;
+    case "close": setUpdate({ state: "" }); break;
+  }
+});
+
 applyLang(pickLang());
 Promise.all([
   fetch("data/site.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
@@ -752,5 +840,6 @@ Promise.all([
     $("q").focus();
     if (APP_VERSION) $("splash-ver").textContent = "v" + APP_VERSION;
     hideSplashSoon();
+    setTimeout(() => checkUpdate(false), 3000);
   })
   .catch(() => { $("meta").textContent = tr("meta.dataFail"); hideSplash(); });
