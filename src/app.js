@@ -12,17 +12,18 @@ const ID_PREFIX = "h-";
 
 const I18N = {
   ko: {
-    "menu.view": "보기", "menu.help": "도움말", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "정보",
+    "menu.notes": "릴리스 노트", "notes.tip": "클릭하면 릴리스 노트",
+    "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)",
     "label.official": "공식 문서", "label.chapter": "챕터", "label.keys": "Key", "label.variants": "변형",
     "home.button": "시작 화면",
     "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
-    placeholder: "URI, Key, 제목 검색 (예: NODE, BEAMFORCE)", legacy: "Legacy 포함",
+    placeholder: "검색", legacy: "Legacy 포함",
     "meta.count": "엔드포인트 {n}개", "meta.limit": " · 상위 {limit}개 표시", "meta.idle": "엔드포인트 {n}개. 검색어를 입력하세요.",
     "meta.dataFail": "data/site.json을 불러오지 못했습니다. 먼저 `npm run sync`를 실행하세요.",
     empty: "일치하는 엔드포인트가 없습니다. URI 일부(예: <code>NODE</code>)나 Key로 검색해 보세요.",
     only: "{lang} 전용", jpOnly: "JP 버전 전용",
     loadFail: "{file}을(를) 불러오지 못했습니다: {err}",
-    unofficial: "비공식 참조본", language: "언어",
+    language: "언어",
     "tab.results": "검색 결과", "tab.chapters": "챕터",
     "welcome.title": "MIDAS NX Open API JSON 매뉴얼",
     "welcome.body": "MIDAS Civil NX · Gen NX를 REST API(JSON)로 다루는 Endpoint, Method, JSON 구조를 인터넷 없이 찾아보는 비공식 참조 뷰어입니다.",
@@ -39,7 +40,6 @@ const I18N = {
     "home.step3": "<b>공식 문서 ↗</b> 링크는 브라우저에서 MIDAS 공식 매뉴얼을 엽니다. 정본은 항상 공식 문서입니다.",
     "home.areas": "API 영역",
     "home.count": "{n}개",
-    "home.back": "시작 화면으로",
     "home.meta": "매뉴얼 데이터 {commit} · {date} · 챕터 {chapters}개 · Endpoint {endpoints}개",
     footer: `MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. 원문의 권리는 MIDASIT에 있습니다. 정본은 <a href="${OFFICIAL}">공식 매뉴얼</a>을 확인하세요.`,
     source: "데이터 {commit} · {date}",
@@ -47,17 +47,18 @@ const I18N = {
     "group.POST": "POST · 해석 결과", "group.DESIGN": "설계 · 평가", "group.OTHER": "기타",
   },
   en: {
-    "menu.view": "View", "menu.help": "Help", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "About",
+    "menu.notes": "Release notes", "notes.tip": "Click for release notes",
+    "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)",
     "label.official": "Official article", "label.chapter": "Chapter", "label.keys": "Keys", "label.variants": "Variants",
     "home.button": "Home",
     "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
-    placeholder: "Search URI, key or title (e.g. NODE, BEAMFORCE)", legacy: "Include legacy",
+    placeholder: "Search", legacy: "Include legacy",
     "meta.count": "{n} endpoints", "meta.count1": "{n} endpoint", "meta.limit": " · showing first {limit}", "meta.idle": "{n} endpoints indexed. Type to search.",
     "meta.dataFail": "Could not load data/site.json. Run `npm run sync` first.",
     empty: "No endpoint matches. Try a URI segment (e.g. <code>NODE</code>) or a key.",
     only: "{lang} only", jpOnly: "JP version only",
     loadFail: "Could not load {file}: {err}",
-    unofficial: "Unofficial", language: "Language",
+    language: "Language",
     "tab.results": "Results", "tab.chapters": "Chapters",
     "welcome.title": "MIDAS NX Open API JSON manual",
     "welcome.body": "An unofficial offline viewer for the endpoints, methods and JSON structures used to drive MIDAS Civil NX and Gen NX through the REST API.",
@@ -74,7 +75,6 @@ const I18N = {
     "home.step3": "<b>Official article ↗</b> links open the official MIDAS manual in your browser. The official article is always authoritative.",
     "home.areas": "API areas",
     "home.count": "{n}",
-    "home.back": "Back to start",
     "home.meta": "Manual data {commit} · {date} · {chapters} chapters · {endpoints} endpoints",
     footer: `Unofficial reference compiled from the MIDAS online manual. Original content © MIDASIT. Check the <a href="${OFFICIAL}">official manual</a> for the authoritative text.`,
     source: "Data {commit} · {date}",
@@ -82,17 +82,18 @@ const I18N = {
     "group.POST": "POST · Results", "group.DESIGN": "Design · Rating", "group.OTHER": "Other",
   },
   "zh-TW": {
-    "menu.view": "檢視", "menu.help": "說明", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "關於",
+    "menu.notes": "版本說明", "notes.tip": "點選查看版本說明",
+    "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)",
     "label.official": "官方文章", "label.chapter": "章節", "label.keys": "Key", "label.variants": "變體",
     "home.button": "首頁",
     "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
-    placeholder: "搜尋 URI、Key 或標題（例：NODE、BEAMFORCE）", legacy: "顯示 Legacy",
+    placeholder: "搜尋", legacy: "顯示 Legacy",
     "meta.count": "{n} 個端點", "meta.limit": " · 顯示前 {limit} 個", "meta.idle": "共 {n} 個端點，請輸入關鍵字搜尋。",
     "meta.dataFail": "無法載入 data/site.json，請先執行 `npm run sync`。",
     empty: "找不到符合的端點。請試試 URI 片段（例：<code>NODE</code>）或 Key。",
     only: "僅 {lang}", jpOnly: "僅 JP 版",
     loadFail: "無法載入 {file}：{err}",
-    unofficial: "非官方參考版", language: "語言",
+    language: "語言",
     "tab.results": "搜尋結果", "tab.chapters": "章節",
     "welcome.title": "MIDAS NX Open API JSON 手冊",
     "welcome.body": "非官方離線檢視器，可查詢以 REST API（JSON）操作 MIDAS Civil NX · Gen NX 時使用的端點、Method 與 JSON 結構。",
@@ -109,7 +110,6 @@ const I18N = {
     "home.step3": "<b>官方文章 ↗</b> 連結會以瀏覽器開啟 MIDAS 官方手冊。內容一律以官方文件為準。",
     "home.areas": "API 類別",
     "home.count": "{n} 個",
-    "home.back": "回到首頁",
     "home.meta": "手冊資料 {commit} · {date} · {chapters} 個章節 · {endpoints} 個端點",
     footer: `本工具整理自 MIDAS 官方線上手冊，為非官方參考版，原文權利歸 MIDASIT 所有。正式內容請以<a href="${OFFICIAL}">官方手冊</a>為準。`,
     source: "資料 {commit} · {date}",
@@ -117,17 +117,18 @@ const I18N = {
     "group.POST": "POST · 分析結果", "group.DESIGN": "設計 · 評估", "group.OTHER": "其他",
   },
   "zh-CN": {
-    "menu.view": "视图", "menu.help": "帮助", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "关于",
+    "menu.notes": "版本说明", "notes.tip": "点击查看版本说明",
+    "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)",
     "label.official": "官方文章", "label.chapter": "章节", "label.keys": "Key", "label.variants": "变体",
     "home.button": "首页",
     "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
-    placeholder: "搜索 URI、Key 或标题（例：NODE、BEAMFORCE）", legacy: "显示 Legacy",
+    placeholder: "搜索", legacy: "显示 Legacy",
     "meta.count": "{n} 个端点", "meta.limit": " · 显示前 {limit} 个", "meta.idle": "共 {n} 个端点，请输入关键词搜索。",
     "meta.dataFail": "无法加载 data/site.json，请先运行 `npm run sync`。",
     empty: "没有匹配的端点。请尝试 URI 片段（例：<code>NODE</code>）或 Key。",
     only: "仅 {lang}", jpOnly: "仅 JP 版",
     loadFail: "无法加载 {file}：{err}",
-    unofficial: "非官方参考版", language: "语言",
+    language: "语言",
     "tab.results": "搜索结果", "tab.chapters": "章节",
     "welcome.title": "MIDAS NX Open API JSON 手册",
     "welcome.body": "非官方离线查看器，可查询通过 REST API（JSON）操作 MIDAS Civil NX · Gen NX 时使用的端点、Method 和 JSON 结构。",
@@ -144,7 +145,6 @@ const I18N = {
     "home.step3": "<b>官方文章 ↗</b> 链接会在浏览器中打开 MIDAS 官方手册。内容一律以官方文档为准。",
     "home.areas": "API 类别",
     "home.count": "{n} 个",
-    "home.back": "返回首页",
     "home.meta": "手册数据 {commit} · {date} · {chapters} 个章节 · {endpoints} 个端点",
     footer: `本工具整理自 MIDAS 官方在线手册，为非官方参考版，原文权利归 MIDASIT 所有。正式内容请以<a href="${OFFICIAL}">官方手册</a>为准。`,
     source: "数据 {commit} · {date}",
@@ -206,14 +206,16 @@ function applyLang(lang) {
   // Re-render the endpoint header in place so the chapter keeps its scroll position.
   const head = document.querySelector("#doc .endpoint");
   if (head && current.ep) head.outerHTML = endpointHtml(current.ep, current.terms);
+  if (current.notes) showReleaseNotes();
 }
 
 // Header: viewer version and release date; the manual data commit is in the tooltip.
 function renderSource() {
   $("source").textContent = APP_VERSION ? `v${APP_VERSION}${APP_DATE ? ` · ${APP_DATE}` : ""}` : "";
-  $("source").title = SOURCE?.commit
+  const data = SOURCE?.commit
     ? I18N[LANG].source.replace("{commit}", SOURCE.commit.slice(0, 7) + (SOURCE.dirty ? "+" : "")).replace("{date}", SOURCE.date || "")
     : "";
+  $("source").title = [tr("notes.tip"), data].filter(Boolean).join(" · ");
 }
 
 /* ---------- search ---------- */
@@ -297,6 +299,7 @@ async function showEndpoint(ep, terms) {
 /* ---------- about ---------- */
 let APP_VERSION = "";
 let APP_DATE = "";
+let APP_NOTES = [];
 
 function renderAbout() {
   $("about-version").textContent = APP_VERSION ? `v${APP_VERSION}${APP_DATE ? ` (${APP_DATE})` : ""}` : "-";
@@ -332,6 +335,37 @@ function filterArea(chip) {
   selectTab("results");
   runSearch();
   $("q").focus();
+}
+
+// Release notes: every docs/release_notes/vX.Y.Z.md, newest first, showing only the section
+// for the interface language ("## 한국어", "## English", ...).
+const NOTE_HEADINGS = { ko: "한국어", en: "English", "zh-TW": "繁體中文", "zh-CN": "简体中文" };
+const notesCache = new Map();
+
+function noteSection(md, lang) {
+  const sections = md.replace(/\r\n/g, "\n").split(/^## /m).slice(1);
+  const pick = (name) => sections.find((s) => s.split("\n", 1)[0].trim() === name);
+  const body = pick(NOTE_HEADINGS[lang]) || pick("English") || "";
+  return body.slice(body.indexOf("\n") + 1).trim();
+}
+
+async function showReleaseNotes() {
+  closeMenus();
+  current = { file: null, ep: null, terms: [], notes: true };
+  const parts = await Promise.all(APP_NOTES.map(async (v) => {
+    if (!notesCache.has(v)) {
+      const res = await fetch(`data/release_notes/${v}.md`).catch(() => null);
+      notesCache.set(v, res?.ok ? await res.text() : "");
+    }
+    const title = v === `v${APP_VERSION}` && APP_DATE ? `${v} · ${APP_DATE}` : v;
+    return `## ${title}\n\n${noteSection(notesCache.get(v), LANG)}`;
+  }));
+  $("welcome").hidden = true;
+  $("doc").hidden = false;
+  $("doc").innerHTML = `<div class="notes"><h1>${esc(tr("menu.notes"))}</h1>`
+    + DOMPurify.sanitize(new Marked({ gfm: true }).parse(parts.join("\n\n"))) + "</div>";
+  $("content").scrollTop = 0;
+  renderChapters();
 }
 
 function goHome() {
@@ -380,6 +414,7 @@ async function chapterHtml(file) {
 }
 
 async function openChapter(file, anchor = "", header = "") {
+  current.notes = false;
   $("welcome").hidden = true;
   const doc = $("doc");
   doc.hidden = false;
@@ -470,11 +505,12 @@ $("about").addEventListener("click", (e) => {
   if (a) { e.preventDefault(); openExternal(a.href); return; }
   if (e.target === $("about")) $("about").close(); // click on the backdrop
 });
-$("home").addEventListener("click", (e) => { e.preventDefault(); goHome(); });
 document.querySelector(".bottom").addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
   if (a) { e.preventDefault(); openExternal(a.href); }
 });
+
+$("source").addEventListener("click", showReleaseNotes);
 
 /* ---------- menu bar ---------- */
 const menus = [...document.querySelectorAll("#menubar .menu")];
@@ -482,16 +518,20 @@ let openMenu = null;
 let altAlone = false;
 
 const menuItems = (menu) => [...menu.querySelectorAll(".menu-pop button")];
+const popOf = (menu) => menu.querySelector(".menu-pop");
 function closeMenus() {
   menus.forEach((m) => {
-    m.querySelector(".menu-pop").hidden = true;
+    if (!popOf(m)) return;
+    popOf(m).hidden = true;
     m.querySelector(".menu-title").setAttribute("aria-expanded", "false");
   });
   openMenu = null;
 }
 function showMenu(menu, focusFirst = false) {
   closeMenus();
-  menu.querySelector(".menu-pop").hidden = false;
+  // A title without a drop-down (Home) is a plain command: just take focus.
+  if (!popOf(menu)) { menu.querySelector(".menu-title").focus(); return; }
+  popOf(menu).hidden = false;
   menu.querySelector(".menu-title").setAttribute("aria-expanded", "true");
   openMenu = menu;
   if (focusFirst) menuItems(menu)[0].focus();
@@ -507,26 +547,36 @@ function runCommand(b) {
     case "lang": store.set("lang", b.dataset.lang); applyLang(b.dataset.lang); break;
     case "url": openExternal(b.dataset.url); break;
     case "about": renderAbout(); $("about").showModal(); break;
+    case "notes": showReleaseNotes(); break;
   }
 }
 
 menus.forEach((menu, i) => {
   const title = menu.querySelector(".menu-title");
-  title.addEventListener("click", () => (openMenu === menu ? closeMenus() : showMenu(menu)));
+  const pop = popOf(menu);
+  title.addEventListener("click", () => {
+    if (!pop) { runCommand(title); return; }
+    openMenu === menu ? closeMenus() : showMenu(menu);
+  });
   // Like a native menu bar: once one menu is open, hovering another title switches to it.
-  title.addEventListener("mouseenter", () => { if (openMenu && openMenu !== menu) showMenu(menu); });
+  title.addEventListener("mouseenter", () => { if (openMenu && openMenu !== menu) (pop ? showMenu(menu) : closeMenus()); });
   title.addEventListener("keydown", (e) => {
-    if (["ArrowDown", "Enter", " "].includes(e.key)) { e.preventDefault(); showMenu(menu, true); }
+    if (["ArrowDown", "Enter", " "].includes(e.key)) {
+      e.preventDefault();
+      if (pop) showMenu(menu, true);
+      else if (e.key !== "ArrowDown") runCommand(title);
+    }
     else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
       menus[(i + (e.key === "ArrowRight" ? 1 : menus.length - 1)) % menus.length].querySelector(".menu-title").focus();
     } else if (e.key === "Escape") { closeMenus(); title.blur(); }
   });
-  menu.querySelector(".menu-pop").addEventListener("click", (e) => {
+  if (!pop) return;
+  pop.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (b) runCommand(b);
   });
-  menu.querySelector(".menu-pop").addEventListener("keydown", (e) => {
+  pop.addEventListener("keydown", (e) => {
     const items = menuItems(menu);
     const at = items.indexOf(document.activeElement);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -580,6 +630,7 @@ Promise.all([
     SOURCE = source;
     APP_VERSION = app?.version || "";
     APP_DATE = app?.date || "";
+    APP_NOTES = app?.notes || [];
     renderSource();
     renderChapters();
     renderHome();

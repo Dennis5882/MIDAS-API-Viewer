@@ -8,21 +8,22 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <a href="#" class="name" id="home" data-i18n-title="home.back">MIDAS API Manual</a>
-    <span class="tag" data-i18n="unofficial"></span>
-  </div>
   <nav class="menubar" id="menubar" role="menubar">
+    <div class="menu">
+      <button class="menu-title" role="menuitem" data-cmd="home" data-i18n="home.button" data-i18n-title="menu.homeTip"></button>
+    </div>
     <div class="menu">
       <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="menu.view"></button>
       <div class="menu-pop" role="menu" hidden>
-        <button role="menuitem" data-cmd="home"><span data-i18n="home.button"></span><kbd>Alt+Home</kbd></button>
         <button role="menuitem" data-cmd="search"><span data-i18n="menu.search"></span><kbd>Ctrl+K</kbd></button>
         <div class="sep" role="separator"></div>
         <button role="menuitem" data-cmd="results"><span data-i18n="tab.results"></span><kbd>Ctrl+1</kbd></button>
         <button role="menuitem" data-cmd="chapters"><span data-i18n="tab.chapters"></span><kbd>Ctrl+2</kbd></button>
-        <div class="sep" role="separator"></div>
-        <div class="menu-label" data-i18n="language"></div>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="language"></button>
+      <div class="menu-pop" role="menu" hidden>
         <button role="menuitemradio" data-cmd="lang" data-lang="ko" aria-checked="false"><span>한국어</span></button>
         <button role="menuitemradio" data-cmd="lang" data-lang="en" aria-checked="false"><span>English</span></button>
         <button role="menuitemradio" data-cmd="lang" data-lang="zh-TW" aria-checked="false"><span>繁體中文</span></button>
@@ -30,19 +31,20 @@
       </div>
     </div>
     <div class="menu">
-      <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="menu.help"></button>
+      <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="about.button"></button>
       <div class="menu-pop" role="menu" hidden>
+        <button role="menuitem" data-cmd="about"><span data-i18n="menu.about"></span></button>
+        <button role="menuitem" data-cmd="notes"><span data-i18n="menu.notes"></span></button>
+        <div class="sep" role="separator"></div>
         <button role="menuitem" data-cmd="url" data-url="https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual"><span data-i18n="about.official"></span><kbd>↗</kbd></button>
         <button role="menuitem" data-cmd="url" data-url="https://dennis5882.github.io/MIDAS-API/"><span data-i18n="about.web"></span><kbd>↗</kbd></button>
         <div class="sep" role="separator"></div>
         <button role="menuitem" data-cmd="url" data-url="https://github.com/Dennis5882/MIDAS-API-Viewer"><span data-i18n="menu.source"></span><kbd>↗</kbd></button>
         <button role="menuitem" data-cmd="url" data-url="https://github.com/Dennis5882/MIDAS-API"><span data-i18n="menu.data"></span><kbd>↗</kbd></button>
-        <div class="sep" role="separator"></div>
-        <button role="menuitem" data-cmd="about"><span data-i18n="menu.about"></span></button>
       </div>
     </div>
   </nav>
-  <div class="source" id="source"></div>
+  <div class="source"><button class="version" id="source"></button></div>
 </header>
 
 <dialog class="about" id="about">

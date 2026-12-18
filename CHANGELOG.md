@@ -4,10 +4,11 @@
 
 Release notes: [docs/release_notes/v0.2.0.md](docs/release_notes/v0.2.0.md)
 
-- Menu bar (View, Help) in Windows 11 style replaces the header buttons; language, home, tabs,
-  official manual, GitHub links and About are in the menus. Keyboard: Alt, arrows, Esc;
+- Windows 11-style menu bar (Home, View, Language, About) replaces the header buttons and the
+  duplicate in-app title; tabs, language, version info, official manual and GitHub links are in the menus. Keyboard: Alt, arrows, Esc;
   shortcuts Alt+Home, Ctrl+K, Ctrl+1, Ctrl+2.
-- Header shows the viewer version and release date; the manual data commit moves to the tooltip.
+- Header shows the viewer version and release date; clicking it (or About → Release notes) shows all
+  release notes in the interface language. The manual data commit moves to the tooltip.
 
 ## 0.1.1 (2026-12-18)
 

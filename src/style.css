@@ -55,16 +55,19 @@ button, select { font: inherit; color: var(--text); }
 /* header / footer */
 .top {
   display: flex; align-items: center; gap: 10px;
-  padding: 6px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
+  padding: 4px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: baseline; gap: 10px; }
-.brand .name { font-weight: 600; font-size: 15px; color: var(--text); }
-.brand .name:hover { text-decoration: none; color: var(--accent); }
-.tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.source { flex: 1; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.source { flex: 1; text-align: right; }
+.version {
+  padding: 3px 8px; border: 0; border-radius: var(--radius); background: none; cursor: pointer;
+  color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.version:hover, .version:focus-visible { background: var(--hover); color: var(--accent); outline: none; }
+.notes { max-width: 820px; }
+.notes h2 { font-variant-numeric: tabular-nums; }
 
 /* menu bar (Windows 11 style) */
-.menubar { display: flex; gap: 2px; margin-left: 14px; }
+.menubar { display: flex; gap: 2px; margin-left: -10px; }
 .menu { position: relative; }
 .menu-title {
   padding: 5px 10px; border: 0; border-radius: var(--radius); background: none; cursor: default;

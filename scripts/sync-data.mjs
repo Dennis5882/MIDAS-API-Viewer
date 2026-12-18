@@ -49,7 +49,18 @@ let releaseDate = null;
 try {
   releaseDate = execFileSync("git", ["-C", root, "log", "-1", "--format=%cs"], { encoding: "utf8" }).trim() || null;
 } catch { /* not a git checkout */ }
-const app = { version: JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version, date: releaseDate };
+// Release notes (docs/release_notes/vX.Y.Z.md) are shown in the app when the version is clicked.
+const notesSrc = join(root, "docs", "release_notes");
+const notes = existsSync(notesSrc)
+  ? readdirSync(notesSrc).filter((f) => /^v\d+\.\d+\.\d+\.md$/.test(f)).map((f) => f.slice(0, -3))
+      .sort((a, b) => {
+        const [x, y] = [a, b].map((v) => v.slice(1).split(".").map(Number));
+        return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
+      })
+  : [];
+mkdirSync(join(data, "release_notes"), { recursive: true });
+for (const v of notes) cpSync(join(notesSrc, `${v}.md`), join(data, "release_notes", `${v}.md`));
+const app = { version: JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version, date: releaseDate, notes };
 writeFileSync(join(data, "app.json"), JSON.stringify(app, null, 2) + "\n");
 
 const vendor = join(root, "src", "vendor");
