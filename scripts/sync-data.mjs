@@ -24,7 +24,11 @@ rmSync(data, { recursive: true, force: true });
 mkdirSync(join(data, "manual"), { recursive: true });
 
 cpSync(site, join(data, "site.json"));
-const files = readdirSync(manual).filter((f) => f.endsWith(".md"));
+// Top-level files only: the canonical chapters plus INDEX.md and GLOSSARY.md, which chapters
+// link to. The translated copies in docs/manual/<lang>/ are not read (readdirSync does not recurse).
+const files = readdirSync(manual, { withFileTypes: true })
+  .filter((d) => d.isFile() && d.name.endsWith(".md"))
+  .map((d) => d.name);
 for (const f of files) cpSync(join(manual, f), join(data, "manual", f));
 
 const git = (...args) => {

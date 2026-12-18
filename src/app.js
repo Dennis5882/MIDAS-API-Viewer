@@ -1,6 +1,6 @@
 import { Marked } from "./vendor/marked.esm.js";
 import DOMPurify from "./vendor/purify.es.mjs";
-import { createSlugger } from "./slug.js";
+import { createSlugger, HEADING_ID_RE } from "./slug.js";
 import { search } from "./search.js";
 
 const REPO_BLOB = "https://github.com/Dennis5882/MIDAS-API/blob/main";
@@ -408,7 +408,10 @@ async function chapterHtml(file) {
   const renderer = {
     heading({ tokens, depth, raw }) {
       const id = ID_PREFIX + next(raw.replace(/\n[\s\S]*$/, ""));
-      return `<h${depth} id="${esc(id)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+      // The section id tag at the end of the heading becomes the (prefixed) heading id above;
+      // drop the tag itself so it does not add a second, unprefixed id.
+      const inner = this.parser.parseInline(tokens).replace(HEADING_ID_RE, "");
+      return `<h${depth} id="${esc(id)}">${inner}</h${depth}>\n`;
     },
   };
   const html = DOMPurify.sanitize(new Marked({ gfm: true, renderer }).parse(md));

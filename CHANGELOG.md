@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 (2026-12-18)
+
+Release notes: [docs/release_notes/v0.2.2.md](docs/release_notes/v0.2.2.md)
+
+- Manual data MIDAS-API 52172ed.
+- Heading anchors use the language-neutral section id at the end of a heading (`<a id="…"></a>`),
+  falling back to GitHub slugs; the tag is removed from rendered headings.
+- Sync reads only top-level manual files, not the language folders.
+
 ## 0.2.1 (2026-12-18)
 
 Release notes: [docs/release_notes/v0.2.1.md](docs/release_notes/v0.2.1.md)
