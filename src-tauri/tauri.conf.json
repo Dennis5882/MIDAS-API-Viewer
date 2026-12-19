@@ -46,7 +46,9 @@
     ],
     "windows": {
       "nsis": {
-        "installMode": "perMachine"
+        "installMode": "perMachine",
+        "languages": ["SimpChinese", "TradChinese", "Korean", "English"],
+        "displayLanguageSelector": true
       }
     }
   }
