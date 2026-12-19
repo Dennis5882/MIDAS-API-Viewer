@@ -120,6 +120,16 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .news ul { margin: 0 0 16px; padding-left: 20px; font-size: 14px; }
 .news li { margin-bottom: 6px; }
 .news ul:empty { display: none; }
+.news ul ul, .rel ul ul { margin: 4px 0 0; padding-left: 18px; }
+
+.rel summary { display: flex; gap: 14px; align-items: baseline; }
+.rel summary::before { content: "\25B8"; width: 10px; color: var(--muted); }
+.rel[open] > summary::before { content: "\25BE"; }
+.rel summary span { color: var(--muted); font-weight: 400; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rel ul { margin: 0 0 8px; padding: 0 4px 0 24px; font-size: 14px; }
+.rel li { margin-bottom: 4px; }
+.rel .more { margin: 0 0 16px; padding: 0 4px; font-size: 14px; }
+.more { margin: 20px 0 0; }
 
 details { border-bottom: 1px solid var(--line-strong); }
 details:first-of-type { border-top: 1px solid var(--line-strong); }

@@ -10,6 +10,7 @@
   const I18N = {
     "zh-CN": {
       "lang.label": "语言",
+      "nav.notes": "发布说明", "notes.title": "发布说明", "notes.github": "在 GitHub 上查看全部版本 →", "notes.view": "在 GitHub 上查看",
       "nav.features": "功能", "nav.shots": "截图", "nav.download": "下载", "nav.faq": "常见问题",
       "hero.title": "MIDAS NX Open API 手册，离线随时查",
       "hero.lead": "在 Windows 上离线检索和阅读 MIDAS Civil NX / Gen NX Open API 的端点、JSON 结构与示例。",
@@ -65,6 +66,7 @@
     },
     "zh-TW": {
       "lang.label": "語言",
+      "nav.notes": "版本說明", "notes.title": "版本說明", "notes.github": "在 GitHub 上查看所有版本 →", "notes.view": "在 GitHub 上查看",
       "nav.features": "功能", "nav.shots": "畫面", "nav.download": "下載", "nav.faq": "常見問題",
       "hero.title": "MIDAS NX Open API 手冊，離線隨時查",
       "hero.lead": "在 Windows 上離線搜尋與閱讀 MIDAS Civil NX / Gen NX Open API 的端點、JSON 結構與範例。",
@@ -120,6 +122,7 @@
     },
     ko: {
       "lang.label": "언어",
+      "nav.notes": "릴리스 노트", "notes.title": "릴리스 노트", "notes.github": "GitHub에서 전체 릴리스 보기 →", "notes.view": "GitHub에서 보기",
       "nav.features": "기능", "nav.shots": "화면", "nav.download": "다운로드", "nav.faq": "FAQ",
       "hero.title": "MIDAS NX Open API 매뉴얼을 오프라인으로",
       "hero.lead": "MIDAS Civil NX / Gen NX Open API의 엔드포인트, JSON 구조, 예제를 Windows에서 인터넷 없이 검색하고 읽습니다.",
@@ -175,6 +178,7 @@
     },
     en: {
       "lang.label": "Language",
+      "nav.notes": "Release notes", "notes.title": "Release notes", "notes.github": "All releases on GitHub →", "notes.view": "View on GitHub",
       "nav.features": "Features", "nav.shots": "Screenshots", "nav.download": "Download", "nav.faq": "FAQ",
       "hero.title": "The MIDAS NX Open API manual, offline",
       "hero.lead": "Search and read the endpoints, JSON structures and examples of the MIDAS Civil NX / Gen NX Open API on Windows, without an internet connection.",
@@ -254,6 +258,7 @@
 
   let LANG = pickLang();
   let REL = null;
+  let ALL = null;
   let TAB = "home";
   const t = (k, vars = {}) => fill(I18N[LANG][k] ?? I18N.en[k] ?? "", { ...LINKS, ...vars });
 
@@ -268,6 +273,7 @@
     setShot(document.getElementById("gallery"), TAB);
     document.getElementById("shot-cap").textContent = t(`shots.${TAB}.cap`);
     renderRelease();
+    renderNotes();
   }
 
   function mb(bytes) { return (bytes / 1048576).toFixed(1) + " MB"; }
@@ -282,11 +288,25 @@
       document.querySelectorAll(`[data-dl="${kind}"]`).forEach((el) => { el.textContent = `v${v} · ${mb(asset.size)}`; });
     }
     document.getElementById("news-title").textContent = t("news.titleV", { v });
-    document.getElementById("news-link").href = REL.html_url;
-    document.getElementById("news-list").innerHTML = notesFor(REL.body || "", LANG).map((li) => `<li>${li}</li>`).join("");
+    document.getElementById("news-list").innerHTML = listHtml(notesFor(REL.body || "", LANG));
   }
 
-  // Top-level bullets of the language's section, with **bold** and `code` kept.
+  function listHtml(items) {
+    return items.map((it) => `<li>${it.text}${it.sub.length ? `<ul>${it.sub.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</li>`).join("");
+  }
+
+  function renderNotes() {
+    if (!ALL) return;
+    document.getElementById("notes-list").innerHTML = ALL.map((rel, i) => {
+      const items = notesFor(rel.body || "", LANG);
+      const date = (rel.published_at || "").slice(0, 10);
+      return `<details class="rel"${i === 0 ? " open" : ""}><summary><b>${esc(rel.tag_name)}</b><span>${date}</span></summary>` +
+        (items.length ? `<ul>${listHtml(items)}</ul>` : "") +
+        `<p class="more"><a href="${esc(rel.html_url)}">${esc(t("notes.view"))}</a></p></details>`;
+    }).join("");
+  }
+
+  // Bullets of the language's section (one nesting level), with **bold** and `code` kept.
   function notesFor(body, lang) {
     const lines = body.replace(/\r/g, "").split("\n");
     const start = lines.findIndex((l) => l.trim() === `## ${NOTE_HEAD[lang]}`);
@@ -294,7 +314,10 @@
     const out = [];
     for (const l of lines.slice(start + 1)) {
       if (l.startsWith("## ")) break;
-      if (l.startsWith("- ")) out.push(esc(l.slice(2)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>"));
+      const m = /^( *)- (.*)$/.exec(l);
+      if (!m) continue;
+      const text = esc(m[2]).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+      if (m[1] && out.length) out[out.length - 1].sub.push(text); else out.push({ text, sub: [] });
     }
     return out;
   }
@@ -316,6 +339,15 @@
     } catch { /* keep the releases-page links */ }
   }
 
+  async function loadAll() {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: "application/vnd.github+json" } });
+      if (!r.ok) return;
+      ALL = (await r.json()).filter((x) => !x.draft && !x.prerelease);
+      renderNotes();
+    } catch { /* the GitHub link stays */ }
+  }
+
   document.getElementById("lang").addEventListener("change", (e) => { LANG = e.target.value; store.set("siteLang", LANG); render(); });
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
     TAB = b.dataset.tab;
@@ -325,4 +357,5 @@
   }));
   render();
   loadRelease();
+  loadAll();
 })();
