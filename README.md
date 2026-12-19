@@ -6,6 +6,8 @@ maintained at [Dennis5882/MIDAS-API](https://github.com/Dennis5882/MIDAS-API)
 
 **Download and overview:** https://dennis5882.github.io/MIDAS-API-Viewer/ (source: `site/`).
 
+**Web version** (phones, tablets, any browser; reads offline after the first visit): https://dennis5882.github.io/MIDAS-API-Viewer/app/ (built from `src/` by `scripts/build-web.mjs`).
+
 - Search endpoints by URI, request key or article title (English), with area filters.
 - Read every manual chapter offline, with tables and examples rendered.
 - Official MIDAS articles and GitHub sources open in your browser.

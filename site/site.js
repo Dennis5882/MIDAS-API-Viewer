@@ -52,7 +52,7 @@
       "faq.q2": "运行时出现“Windows 已保护你的电脑”怎么办？",
       "faq.a2": "程序没有代码签名，首次运行时 SmartScreen 可能会提示。点击<b>更多信息</b> → <b>仍要运行</b>即可。请只从本页面或 GitHub 发布页面下载。",
       "faq.q3": "需要联网吗？",
-      "faq.a3": "搜索和阅读完全离线。只有检查更新和打开官方文章链接时需要联网。",
+      "faq.a3": "搜索和阅读完全离线。只有检查更新和打开官方文章链接时需要联网。网页版首次打开时需要联网。",
       "faq.q4": "手册内容怎么更新？",
       "faq.a4": "手册数据随程序一起发布。新版本发布后，更新程序即可获得最新内容。",
       "faq.q5": "怎样关闭更新提示？",
@@ -63,6 +63,7 @@
       "faq.a7": "在 Windows <b>设置 → 应用 → 已安装的应用</b>中卸载。免安装版直接删除文件即可。",
       "footer.notice": "本工具整理自 MIDAS 官方在线手册，为非官方参考版，原文权利归 MIDASIT 所有。正式内容请以<a href=\"{official}\">官方手册</a>为准。",
       "footer.source": "源代码", "footer.data": "手册数据", "footer.releases": "版本说明",
+      "web.open": "网页版", "web.short": "手机、平板也能用", "web.title": "网页版", "web.1": "在浏览器中直接使用，支持手机、平板和电脑", "web.2": "打开过一次后可离线阅读", "web.3": "可“添加到主屏幕”，像应用一样打开", "web.for": "适合手机或无法安装程序的电脑。", "faq.q8": "手机上能用吗？", "faq.a8": "可以，请使用<a href=\"app/\">网页版</a>。Android 用 Chrome 打开后，在菜单中选择<b>添加到主屏幕</b>（或<b>安装应用</b>）；iPhone 用 Safari 打开后，点<b>分享</b> → <b>添加到主屏幕</b>。打开过一次后即可离线阅读。",
     },
     "zh-TW": {
       "lang.label": "語言",
@@ -108,7 +109,7 @@
       "faq.q2": "執行時出現「Windows 已保護您的電腦」怎麼辦？",
       "faq.a2": "程式沒有程式碼簽章，第一次執行時 SmartScreen 可能會提示。點選<b>其他資訊</b> → <b>仍要執行</b>即可。請只從本頁面或 GitHub 發行頁面下載。",
       "faq.q3": "需要網路嗎？",
-      "faq.a3": "搜尋與閱讀完全離線。只有檢查更新和開啟官方文章連結時需要網路。",
+      "faq.a3": "搜尋與閱讀完全離線。只有檢查更新和開啟官方文章連結時需要網路。網頁版第一次開啟時需要網路。",
       "faq.q4": "手冊內容如何更新？",
       "faq.a4": "手冊資料隨程式一起發行。新版本推出後，更新程式即可取得最新內容。",
       "faq.q5": "如何關閉更新通知？",
@@ -119,6 +120,7 @@
       "faq.a7": "在 Windows <b>設定 → 應用程式 → 已安裝的應用程式</b>中解除安裝。免安裝版直接刪除檔案即可。",
       "footer.notice": "本工具整理自 MIDAS 官方線上手冊，為非官方參考版，原文權利歸 MIDASIT 所有。正式內容請以<a href=\"{official}\">官方手冊</a>為準。",
       "footer.source": "原始碼", "footer.data": "手冊資料", "footer.releases": "版本說明",
+      "web.open": "網頁版", "web.short": "手機、平板也能用", "web.title": "網頁版", "web.1": "在瀏覽器中直接使用，支援手機、平板與電腦", "web.2": "開啟過一次後即可離線閱讀", "web.3": "可「加入主畫面」，像應用程式一樣開啟", "web.for": "適合手機或無法安裝程式的電腦。", "faq.q8": "手機上能用嗎？", "faq.a8": "可以，請使用<a href=\"app/\">網頁版</a>。Android 以 Chrome 開啟後，在選單中選擇<b>加到主畫面</b>（或<b>安裝應用程式</b>）；iPhone 以 Safari 開啟後，點選<b>分享</b> → <b>加入主畫面</b>。開啟過一次後即可離線閱讀。",
     },
     ko: {
       "lang.label": "언어",
@@ -164,7 +166,7 @@
       "faq.q2": "실행할 때 \"Windows의 PC 보호\" 창이 뜹니다.",
       "faq.a2": "코드 서명이 없는 프로그램이라 처음 실행할 때 SmartScreen이 경고할 수 있습니다. <b>추가 정보</b> → <b>실행</b>을 누르세요. 파일은 이 페이지나 GitHub 릴리스에서만 받으세요.",
       "faq.q3": "인터넷이 필요한가요?",
-      "faq.a3": "검색과 열람은 완전히 오프라인입니다. 업데이트 확인과 공식 문서 링크를 열 때만 인터넷을 씁니다.",
+      "faq.a3": "검색과 열람은 완전히 오프라인입니다. 업데이트 확인과 공식 문서 링크를 열 때만 인터넷을 씁니다. 웹 버전은 처음 열 때 인터넷이 필요합니다.",
       "faq.q4": "매뉴얼 내용은 어떻게 갱신되나요?",
       "faq.a4": "매뉴얼 데이터는 앱과 함께 배포됩니다. 새 버전이 나오면 업데이트로 최신 내용을 받습니다.",
       "faq.q5": "업데이트 알림을 끄려면?",
@@ -175,6 +177,7 @@
       "faq.a7": "Windows <b>설정 → 앱 → 설치된 앱</b>에서 제거합니다. 무설치 exe는 파일만 지우면 됩니다.",
       "footer.notice": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. 원문의 권리는 MIDASIT에 있습니다. 정본은 <a href=\"{official}\">공식 매뉴얼</a>을 확인하세요.",
       "footer.source": "소스 코드", "footer.data": "매뉴얼 데이터", "footer.releases": "릴리스 노트",
+      "web.open": "웹 버전", "web.short": "휴대폰·태블릿에서도", "web.title": "웹 버전", "web.1": "브라우저에서 바로 사용, 휴대폰·태블릿·PC 지원", "web.2": "한 번 열면 오프라인으로도 열람 가능", "web.3": "홈 화면에 추가하면 앱처럼 실행", "web.for": "휴대폰이나 프로그램을 설치할 수 없는 PC에 적합합니다.", "faq.q8": "휴대폰에서도 쓸 수 있나요?", "faq.a8": "네, <a href=\"app/\">웹 버전</a>을 쓰세요. Android는 Chrome으로 열고 메뉴에서 <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>), iPhone은 Safari로 열고 <b>공유</b> → <b>홈 화면에 추가</b>를 누르세요. 한 번 열면 오프라인으로도 읽을 수 있습니다.",
     },
     en: {
       "lang.label": "Language",
@@ -220,7 +223,7 @@
       "faq.q2": "Windows says \"Windows protected your PC\".",
       "faq.a2": "The program is not code-signed, so SmartScreen may warn on first run. Click <b>More info</b> → <b>Run anyway</b>. Download only from this page or the GitHub releases.",
       "faq.q3": "Does it need the internet?",
-      "faq.a3": "Search and reading work fully offline. Only the update check and links to official articles go online.",
+      "faq.a3": "Search and reading work fully offline. Only the update check and links to official articles go online. The web version needs the internet on its first visit.",
       "faq.q4": "How does the manual content get updated?",
       "faq.a4": "The manual data ships with the app. When a new version comes out, updating brings the latest content.",
       "faq.q5": "How do I turn off the update notice?",
@@ -231,6 +234,7 @@
       "faq.a7": "Use Windows <b>Settings → Apps → Installed apps</b>. For the portable exe, just delete the file.",
       "footer.notice": "Unofficial reference compiled from the MIDAS online manual. Original content © MIDASIT. Check the <a href=\"{official}\">official manual</a> for the authoritative text.",
       "footer.source": "Source code", "footer.data": "Manual data", "footer.releases": "Release notes",
+      "web.open": "Web version", "web.short": "Phones and tablets too", "web.title": "Web version", "web.1": "Runs in the browser on phones, tablets and PCs", "web.2": "Reads offline after the first visit", "web.3": "Add it to the home screen to open it like an app", "web.for": "For phones or PCs where you can't install software.", "faq.q8": "Can I use it on my phone?", "faq.a8": "Yes, use the <a href=\"app/\">web version</a>. On Android, open it in Chrome and choose <b>Add to Home screen</b> (or <b>Install app</b>) from the menu; on iPhone, open it in Safari and tap <b>Share</b> → <b>Add to Home Screen</b>. After the first visit it reads offline.",
     },
   };
   // Release notes carry one section per language under these headings.
@@ -262,7 +266,11 @@
   let TAB = "home";
   const t = (k, vars = {}) => fill(I18N[LANG][k] ?? I18N.en[k] ?? "", { ...LINKS, ...vars });
 
-  function setShot(img, name) { img.src = `img/${LANG}-${name}.webp`; img.alt = t(`shots.${name}.cap`); }
+  function setShot(img, name) {
+    img.src = `img/${LANG}-${name}.webp`;
+    img.alt = t(`shots.${name}.cap`);
+    if (img.parentElement.matches("a.zoom")) img.parentElement.href = img.src;
+  }
 
   function render() {
     document.documentElement.lang = LANG;

@@ -1,10 +1,12 @@
 name: pages
 
-# Publishes site/ (the download page) to GitHub Pages.
+# Publishes the download page (site/) and, under /app/, the web version of the viewer built
+# from src/ with the latest MIDAS-API data. Runs when the page changes, after every release
+# (started by the build workflow) and on demand.
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "scripts/build-web.mjs", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,9 +26,25 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Dennis5882/MIDAS-API
+          path: MIDAS-API
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+        env:
+          MIDAS_API_REPO: ${{ github.workspace }}/MIDAS-API
+      - run: npm run check
+      - run: |
+          node scripts/build-web.mjs _site/app
+          cp -r site/. _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v4

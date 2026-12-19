@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 (2026-12-19)
+
+Release notes: [docs/release_notes/v0.4.0.md](docs/release_notes/v0.4.0.md)
+
+- Web version at /app/ on GitHub Pages, built by scripts/build-web.mjs from src/: web app manifest,
+  service worker (cache first; the shell on install, chapters as read plus a background fetch of
+  the interface language and the Korean originals). The update menu is removed outside Tauri.
+- Below 760px the list and the document take turns (body[data-pane]); a back button and the
+  browser history return to the list.
+- Inline SVG icons where Segoe Fluent Icons is missing (not Windows).
+- Download page: web version button and card, phone FAQ, scrollable menu on phones, screenshots
+  open full size. The build workflow starts the Pages workflow after each release.
+
 ## 0.3.2 (2026-12-19)
 
 Release notes: [docs/release_notes/v0.3.2.md](docs/release_notes/v0.3.2.md)

@@ -12,3 +12,4 @@ src-tauri/gen/
 .DS_Store
 # Local copies of built executables for sharing
 dist/
+web-dist/
