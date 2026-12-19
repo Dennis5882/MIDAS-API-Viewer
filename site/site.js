@@ -10,7 +10,7 @@
   const I18N = {
     "zh-CN": {
       "lang.label": "语言",
-      "nav.notes": "发布说明", "notes.title": "发布说明", "notes.github": "在 GitHub 上查看全部版本 →", "notes.view": "在 GitHub 上查看",
+      "nav.notes": "版本说明", "notes.title": "版本说明", "notes.github": "在 GitHub 上查看全部版本 →", "notes.view": "在 GitHub 上查看",
       "nav.features": "功能", "nav.shots": "截图", "nav.download": "下载", "nav.faq": "常见问题",
       "hero.title": "MIDAS NX Open API 手册，离线随时查",
       "hero.lead": "在 Windows 上离线检索和阅读 MIDAS Civil NX / Gen NX Open API 的端点、JSON 结构与示例。",
@@ -45,7 +45,7 @@
       "steps.3": "允许管理员权限，按提示完成安装。",
       "req.title": "系统要求",
       "req.text": "Windows 10 / 11（64 位）。需要 Microsoft Edge WebView2：Windows 11 已内置；Windows 10 如果没有，安装版会自动安装（需要联网）。",
-      "news.title": "更新内容", "news.titleV": "v{v} 更新内容", "news.all": "全部发布说明 →",
+      "news.title": "更新内容", "news.titleV": "v{v} 更新内容", "news.all": "全部版本说明 →",
       "faq.title": "常见问题",
       "faq.q1": "这是官方工具吗？",
       "faq.a1": "不是。本工具整理自 MIDAS 官方在线手册，为非官方参考版，原文权利归 MIDASIT 所有。正式内容请以<a href=\"{official}\">官方手册</a>为准。",
@@ -62,7 +62,7 @@
       "faq.q7": "怎样卸载？",
       "faq.a7": "在 Windows <b>设置 → 应用 → 已安装的应用</b>中卸载。免安装版直接删除文件即可。",
       "footer.notice": "本工具整理自 MIDAS 官方在线手册，为非官方参考版，原文权利归 MIDASIT 所有。正式内容请以<a href=\"{official}\">官方手册</a>为准。",
-      "footer.source": "源代码", "footer.data": "手册数据", "footer.releases": "发布说明",
+      "footer.source": "源代码", "footer.data": "手册数据", "footer.releases": "版本说明",
     },
     "zh-TW": {
       "lang.label": "語言",
