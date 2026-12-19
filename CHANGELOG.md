@@ -6,6 +6,8 @@ Release notes: [docs/release_notes/v0.3.2.md](docs/release_notes/v0.3.2.md)
 
 - Installer in 简体中文, 繁體中文, 한국어 and English. A language dialog opens first with the
   Windows display language preselected (简体中文 when it is none of these).
+- About → Check for updates at startup (on by default). Off skips the launch check and notice;
+  Check for updates still works.
 
 ## 0.3.1 (2026-12-19)
 
