@@ -3,6 +3,7 @@ import DOMPurify from "./vendor/purify.es.mjs";
 import { createSlugger, HEADING_ID_RE } from "./slug.js";
 import { resolveManualLink } from "./links.js";
 import { search } from "./search.js";
+import { MANUALS, availableManuals, imageSrc, manualFiles } from "./manuals.js";
 import { useSvgIcons } from "./icons.js";
 
 const REPO_BLOB = "https://github.com/Dennis5882/MIDAS-API/blob/main";
@@ -16,9 +17,10 @@ const I18N = {
   ko: {
     "menu.notes": "릴리스 노트", "notes.tip": "클릭하면 릴리스 노트",
     "menu.view": "보기", "menu.search": "검색", "menu.source": "소스 코드 (GitHub)", "menu.data": "매뉴얼 데이터 (GitHub)", "menu.about": "버전 정보", "menu.homeTip": "시작 화면 (Alt+Home)", "home.start": "검색 시작", "update.check": "업데이트 확인", "update.auto": "시작할 때 업데이트 확인", "update.available": "새 버전 v{v}이 나왔습니다.", "update.install": "지금 업데이트", "update.download": "다운로드", "update.skip": "이 버전 건너뛰기", "update.later": "나중에", "update.downloading": "내려받는 중… {p}", "update.installing": "설치하는 중입니다. 잠시 후 다시 시작합니다.", "update.failed": "자동 업데이트에 실패했습니다.", "update.openPage": "다운로드 페이지 열기", "update.latest": "최신 버전입니다 (v{v}).", "update.checkFail": "업데이트를 확인하지 못했습니다. 인터넷 연결을 확인하세요.", "update.portable": "무설치 실행 파일은 새 파일을 받아 바꿔 주세요.", "body.translated": "번역본입니다. 정본은 한국어 원문입니다.", "body.toOriginal": "원문(한국어) 보기", "body.original": "한국어 원문입니다.", "body.toTranslated": "번역본 보기", "splitter.tip": "드래그해서 너비 조절 · 더블클릭하면 원래대로", "back.tip": "목록으로",
+    "menu.manual": "매뉴얼", "cd.title": "{name} API JSON 매뉴얼", "cd.key": "Civil Designer에서 발급받은 키", "cd.footer": "비공식 참조본입니다. 원문의 권리는 MIDASIT에 있습니다.", "group.OPRT": "OPRT · 기능 실행", "group.START": "시작하기",
     "label.official": "공식 문서", "label.chapter": "챕터", "label.keys": "Key", "label.variants": "변형",
     "home.button": "시작 화면",
-    "about.button": "정보", "about.note": "MIDAS 공식 온라인 매뉴얼을 정리한 비공식 참조본입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
+    "about.button": "정보", "about.note": "비공식 참조본입니다. Gen NX · Civil NX 내용은 MIDAS 공식 온라인 매뉴얼을 정리한 것입니다. MIDASIT이 만들거나 보증한 도구가 아닙니다.", "about.version": "버전", "about.author": "만든 사람", "about.source": "소스 코드", "about.data": "매뉴얼 데이터", "about.web": "웹 버전", "about.official": "공식 매뉴얼", "about.license": "라이선스", "about.licenseText": "뷰어 코드 MIT. 매뉴얼 원문의 권리는 MIDASIT에 있습니다.", "about.close": "닫기",
     placeholder: "검색", legacy: "Legacy 포함",
     "meta.count": "엔드포인트 {n}개", "meta.limit": " · 상위 {limit}개 표시", "meta.idle": "엔드포인트 {n}개. 검색어를 입력하세요.",
     "meta.dataFail": "data/site.json을 불러오지 못했습니다. 먼저 `npm run sync`를 실행하세요.",
@@ -51,9 +53,10 @@ const I18N = {
   en: {
     "menu.notes": "Release notes", "notes.tip": "Click for release notes",
     "menu.view": "View", "menu.search": "Search", "menu.source": "Source code (GitHub)", "menu.data": "Manual data (GitHub)", "menu.about": "Version info", "menu.homeTip": "Home (Alt+Home)", "home.start": "Start searching", "update.check": "Check for updates", "update.auto": "Check for updates at startup", "update.available": "Version v{v} is available.", "update.install": "Update now", "update.download": "Download", "update.skip": "Skip this version", "update.later": "Later", "update.downloading": "Downloading… {p}", "update.installing": "Installing. The app will restart shortly.", "update.failed": "The update could not be installed.", "update.openPage": "Open download page", "update.latest": "You're on the latest version (v{v}).", "update.checkFail": "Couldn't check for updates. Check your internet connection.", "update.portable": "For the portable exe, download the new file and replace the old one.", "body.translated": "Translated from the Korean original, which is authoritative.", "body.toOriginal": "View original (Korean)", "body.original": "Showing the Korean original.", "body.toTranslated": "View English translation", "splitter.tip": "Drag to resize · double-click to reset", "back.tip": "Back to list",
+    "menu.manual": "Manual", "cd.title": "{name} API JSON manual", "cd.key": "key issued in Civil Designer", "cd.footer": "Unofficial reference. Original content © MIDASIT.", "group.OPRT": "OPRT · Operations", "group.START": "Getting started",
     "label.official": "Official article", "label.chapter": "Chapter", "label.keys": "Keys", "label.variants": "Variants",
     "home.button": "Home",
-    "about.button": "About", "about.note": "Unofficial reference compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
+    "about.button": "About", "about.note": "Unofficial reference. The Gen NX · Civil NX content is compiled from the official MIDAS online manual. Not made or endorsed by MIDASIT.", "about.version": "Version", "about.author": "Author", "about.source": "Source code", "about.data": "Manual data", "about.web": "Web version", "about.official": "Official manual", "about.license": "License", "about.licenseText": "Viewer code MIT. Rights to the manual content remain with MIDASIT.", "about.close": "Close",
     placeholder: "Search", legacy: "Include legacy",
     "meta.count": "{n} endpoints", "meta.count1": "{n} endpoint", "meta.limit": " · showing first {limit}", "meta.idle": "{n} endpoints indexed. Type to search.",
     "meta.dataFail": "Could not load data/site.json. Run `npm run sync` first.",
@@ -86,9 +89,10 @@ const I18N = {
   "zh-TW": {
     "menu.notes": "版本說明", "notes.tip": "點選查看版本說明",
     "menu.view": "檢視", "menu.search": "搜尋", "menu.source": "原始碼 (GitHub)", "menu.data": "手冊資料 (GitHub)", "menu.about": "版本資訊", "menu.homeTip": "首頁 (Alt+Home)", "home.start": "開始搜尋", "update.check": "檢查更新", "update.auto": "啟動時檢查更新", "update.available": "新版本 v{v} 已推出。", "update.install": "立即更新", "update.download": "下載", "update.skip": "略過此版本", "update.later": "稍後", "update.downloading": "下載中… {p}", "update.installing": "正在安裝，稍後將重新啟動。", "update.failed": "無法自動更新。", "update.openPage": "開啟下載頁面", "update.latest": "目前已是最新版本（v{v}）。", "update.checkFail": "無法檢查更新，請確認網路連線。", "update.portable": "免安裝版請下載新檔案並取代舊檔案。", "body.translated": "本章為譯文，以韓文原文為準。", "body.toOriginal": "查看原文（韓文）", "body.original": "目前為韓文原文。", "body.toTranslated": "查看中文譯文", "splitter.tip": "拖曳調整寬度 · 按兩下還原", "back.tip": "返回清單",
+    "menu.manual": "手冊", "cd.title": "{name} API JSON 手冊", "cd.key": "在 Civil Designer 中取得的金鑰", "cd.footer": "本工具為非官方參考版，原文權利歸 MIDASIT 所有。", "group.OPRT": "OPRT · 功能操作", "group.START": "入門學習",
     "label.official": "官方文章", "label.chapter": "章節", "label.keys": "Key", "label.variants": "變體",
     "home.button": "首頁",
-    "about.button": "關於", "about.note": "整理自 MIDAS 官方線上手冊的非官方參考版，並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
+    "about.button": "關於", "about.note": "非官方參考版。Gen NX · Civil NX 的內容整理自 MIDAS 官方線上手冊。並非由 MIDASIT 製作或背書。", "about.version": "版本", "about.author": "作者", "about.source": "原始碼", "about.data": "手冊資料", "about.web": "網頁版", "about.official": "官方手冊", "about.license": "授權", "about.licenseText": "檢視器程式碼採 MIT 授權。手冊原文權利歸 MIDASIT 所有。", "about.close": "關閉",
     placeholder: "搜尋", legacy: "顯示 Legacy",
     "meta.count": "{n} 個端點", "meta.limit": " · 顯示前 {limit} 個", "meta.idle": "共 {n} 個端點，請輸入關鍵字搜尋。",
     "meta.dataFail": "無法載入 data/site.json，請先執行 `npm run sync`。",
@@ -121,9 +125,10 @@ const I18N = {
   "zh-CN": {
     "menu.notes": "版本说明", "notes.tip": "点击查看版本说明",
     "menu.view": "视图", "menu.search": "搜索", "menu.source": "源代码 (GitHub)", "menu.data": "手册数据 (GitHub)", "menu.about": "版本信息", "menu.homeTip": "首页 (Alt+Home)", "home.start": "开始搜索", "update.check": "检查更新", "update.auto": "启动时检查更新", "update.available": "新版本 v{v} 已发布。", "update.install": "立即更新", "update.download": "下载", "update.skip": "跳过此版本", "update.later": "稍后", "update.downloading": "下载中… {p}", "update.installing": "正在安装，稍后将重新启动。", "update.failed": "无法自动更新。", "update.openPage": "打开下载页面", "update.latest": "当前已是最新版本（v{v}）。", "update.checkFail": "无法检查更新，请检查网络连接。", "update.portable": "免安装版请下载新文件并替换旧文件。", "body.translated": "本章为译文，以韩文原文为准。", "body.toOriginal": "查看原文（韩文）", "body.original": "当前为韩文原文。", "body.toTranslated": "查看中文译文", "splitter.tip": "拖动调整宽度 · 双击还原", "back.tip": "返回列表",
+    "menu.manual": "手册", "cd.title": "{name} API JSON 手册", "cd.key": "在 Civil Designer 中获取的密钥", "cd.footer": "本工具为非官方参考版，原文权利归 MIDASIT 所有。", "group.OPRT": "OPRT · 功能操作", "group.START": "入门学习",
     "label.official": "官方文章", "label.chapter": "章节", "label.keys": "Key", "label.variants": "变体",
     "home.button": "首页",
-    "about.button": "关于", "about.note": "整理自 MIDAS 官方在线手册的非官方参考版，并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
+    "about.button": "关于", "about.note": "非官方参考版。Gen NX · Civil NX 的内容整理自 MIDAS 官方在线手册。并非由 MIDASIT 制作或背书。", "about.version": "版本", "about.author": "作者", "about.source": "源代码", "about.data": "手册数据", "about.web": "网页版", "about.official": "官方手册", "about.license": "许可", "about.licenseText": "查看器代码采用 MIT 许可。手册原文权利归 MIDASIT 所有。", "about.close": "关闭",
     placeholder: "搜索", legacy: "显示 Legacy",
     "meta.count": "{n} 个端点", "meta.limit": " · 显示前 {limit} 个", "meta.idle": "共 {n} 个端点，请输入关键词搜索。",
     "meta.dataFail": "无法加载 data/site.json，请先运行 `npm run sync`。",
@@ -168,11 +173,17 @@ const METHOD_ORDER = ["GET", "POST", "PUT", "DELETE"];
 const methods = (ep) => [...ep.m].sort((a, b) => (METHOD_ORDER.indexOf(a) + 1 || 99) - (METHOD_ORDER.indexOf(b) + 1 || 99));
 
 let LANG = "ko";
-let DATA = null;
+let MANUAL = MANUALS.nx;
+let DATA = null; // site.json of the current manual
+const sites = new Map(); // manual id -> site.json
+let viewSeq = 0; // bumped on every page change, so a slow load cannot overwrite a newer page
+let switchSeq = 0; // bumped on every manual choice: the manual chosen last wins
+let pending = null; // chapter still loading: what a language change has to open instead
+let notice = null; // { name, err } of a manual that failed to load
 let SOURCE = null;
 let current = { file: null, ep: null, terms: [] };
 const prefixes = new Set();
-const rendered = new Map(); // "<lang>/<file>" (lang "" = canonical) -> sanitized HTML
+const rendered = new Map(); // "<manual>/<lang>/<file>" (lang "" = canonical) -> sanitized HTML
 // The desktop app runs in Tauri; the same files also run as the web version (GitHub Pages).
 const IS_APP = Boolean(window.__TAURI__);
 
@@ -221,11 +232,17 @@ function applyLang(lang) {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t[el.dataset.i18nPlaceholder] ?? ""; });
   renderSource();
   renderChapters();
+  renderManual();
   renderHome();
   runSearch();
   renderUpdate();
+  renderNotice();
   if (current.notes) showReleaseNotes();
-  else if (current.file) reopenChapter(false);
+  else if (pending) {
+    // The page asked for last, not the one still on screen; its header in the new language.
+    const { file, anchor, header, options } = pending;
+    openChapter(file, anchor, header ? endpointHtml(current.ep, current.terms) : "", options);
+  } else if (current.file) reopenChapter(false);
   else if (current.ep) {
     const head = document.querySelector("#doc .endpoint");
     if (head) head.outerHTML = endpointHtml(current.ep, current.terms);
@@ -234,7 +251,8 @@ function applyLang(lang) {
 
 // Header: viewer version and release date; the manual data commit is in the tooltip.
 function renderSource() {
-  $("source").textContent = APP_VERSION ? `v${APP_VERSION}${APP_DATE ? ` · ${APP_DATE}` : ""}` : "";
+  // Narrow screens hide the date to leave room for the menus.
+  $("source").innerHTML = APP_VERSION ? `v${esc(APP_VERSION)}${APP_DATE ? `<span class="date"> · ${esc(APP_DATE)}</span>` : ""}` : "";
   const data = SOURCE?.commit
     ? I18N[LANG].source.replace("{commit}", SOURCE.commit.slice(0, 7) + (SOURCE.dirty ? "+" : "")).replace("{date}", SOURCE.date || "")
     : "";
@@ -286,7 +304,9 @@ function runSearch() {
 
 function endpointHtml(ep, terms) {
   const arts = visibleArticles(ep).map((a) => {
-    const url = a.u || `${SUPPORT}${a.l}/articles/${a.id}`;
+    // Only the NX manual has official articles behind its ids.
+    const official = MANUAL.id === "nx";
+    const url = official ? a.u || `${SUPPORT}${a.l}/articles/${a.id}` : "";
     const hits = a.k.filter((k) => terms.includes(k.toUpperCase()) || terms.some((t) => t.length >= 3 && k.toUpperCase().startsWith(t)));
     const rest = a.k.filter((k) => !hits.includes(k));
     const shown = [...hits, ...rest.slice(0, Math.max(0, 24 - hits.length))];
@@ -295,12 +315,12 @@ function endpointHtml(ep, terms) {
       return `<a href="#" data-file="${esc(file)}" data-anchor="${esc(anchor)}">${esc(file.replace(/\.md$/, "").replace(/_/g, " "))}</a>`;
     }).join(", ");
     const variants = a.v ? Object.entries(a.v).map(([k, vals]) => `${esc(k)} = ${vals.map(esc).join(" | ")}`).join("<br>") : "";
-    const notes = [a.l !== "en-us" ? tr("only", { lang: a.l }) : "", a.s === "legacy" ? "legacy" : ""].filter(Boolean).join(" · ");
+    const notes = [official && a.l !== "en-us" ? tr("only", { lang: a.l }) : "", a.s === "legacy" ? "legacy" : ""].filter(Boolean).join(" · ");
     const keys = shown.map((k) => (hits.includes(k) ? `<span class="hit">${esc(k)}</span>` : esc(k))).join(", ")
       + (a.k.length > shown.length ? ` <span class="more">+${a.k.length - shown.length}</span>` : "");
     return `<div class="art"><span class="title">${highlight(a.t, terms)}</span>${notes ? `<span class="note">${esc(notes)}</span>` : ""}
       <dl>
-        <dt>${esc(tr("label.official"))}</dt><dd><a href="${esc(url)}" data-external>${esc(a.id)} ↗</a></dd>
+        ${official ? `<dt>${esc(tr("label.official"))}</dt><dd><a href="${esc(url)}" data-external>${esc(a.id)} ↗</a></dd>` : ""}
         ${docs ? `<dt>${esc(tr("label.chapter"))}</dt><dd>${docs}</dd>` : ""}
         ${variants ? `<dt>${esc(tr("label.variants"))}</dt><dd class="keys">${variants}</dd>` : ""}
         ${shown.length ? `<dt>${esc(tr("label.keys"))}</dt><dd class="keys">${keys}</dd>` : ""}
@@ -330,10 +350,10 @@ function renderAbout() {
 }
 
 /* ---------- start page ---------- */
-// API areas shown on the start page; each maps to one filter chip (DESIGN also covers RATING).
-const AREAS = [["DOC", "DOC"], ["DB", "DB"], ["OPE", "OPE"], ["VIEW", "VIEW"], ["POST", "POST"], ["DESIGN", "DESIGN RATING"]];
+// API areas shown on the start page come from the manual (manuals.js); each maps to one filter
+// chip (DESIGN also covers RATING).
 // Segoe Fluent Icons glyph per area tile.
-const AREA_ICONS = { DOC: "\uE8A5", DB: "\uE80A", OPE: "\uE768", VIEW: "\uE7B3", POST: "\uE9D2", DESIGN: "\uE8FB" };
+const AREA_ICONS = { DOC: "\uE8A5", DB: "\uE80A", OPE: "\uE768", OPRT: "\uE768", VIEW: "\uE7B3", POST: "\uE9D2", DESIGN: "\uE8FB" };
 
 function renderHome() {
   if (!DATA) { $("areas").innerHTML = ""; $("home-meta").textContent = ""; return; }
@@ -343,7 +363,7 @@ function renderHome() {
     const seg = ep.e.split("/")[0].toUpperCase();
     counts[seg] = (counts[seg] || 0) + 1;
   }
-  $("areas").innerHTML = AREAS.map(([group, chip]) => {
+  $("areas").innerHTML = MANUAL.areas.map(([group, chip]) => {
     const n = chip.split(" ").reduce((sum, p) => sum + (counts[p] || 0), 0);
     return `<button class="area" data-chip="${esc(chip)}"><i class="ico" aria-hidden="true">${AREA_ICONS[group]}</i>
       <span class="area-name">${esc(t["group." + group])}</span>
@@ -352,6 +372,88 @@ function renderHome() {
   $("home-meta").textContent = (APP_VERSION ? `v${APP_VERSION} · ` : "") + (SOURCE?.commit
     ? tr("home.meta", { commit: SOURCE.commit.slice(0, 7), date: SOURCE.date || "", chapters: fmt(DATA.chapters.length), endpoints: fmt(DATA.endpoints.length) })
     : "");
+}
+
+// Everything on screen that names or belongs to the current manual and is not list content.
+function renderManual() {
+  const t = I18N[LANG];
+  const nx = MANUAL.id === "nx";
+  const offered = availableManuals(SOURCE);
+  $("manual-menu").hidden = offered.length < 2;
+  $("manual-name").textContent = nx ? MANUAL.name : MANUAL.title;
+  $("manual-short").textContent = MANUAL.short;
+  document.querySelectorAll('[data-cmd="manual"]').forEach((b) => b.setAttribute("aria-checked", b.dataset.manual === MANUAL.id));
+  const chips = MANUAL.areas.map(([, chip]) => chip);
+  document.querySelectorAll("#filters .chip").forEach((b) => { b.hidden = !chips.includes(b.dataset.prefix); });
+  $("legacy-box").hidden = !nx;
+  $("hero-title").textContent = nx ? t["welcome.title"] : tr("cd.title", { name: DATA.product });
+  $("hero-lead").hidden = !nx;
+  $("how").hidden = !nx;
+  $("how").parentElement.classList.toggle("single", !nx);
+  $("other-manual").hidden = !(nx && LANG === "zh-CN" && offered.includes("civil-designer"));
+  $("base-nx").hidden = !nx;
+  $("base-other").hidden = nx;
+  $("base-other").querySelector("code").textContent = nx ? "" : DATA.baseUrl;
+  $("key-note").textContent = t[nx ? "home.key" : "cd.key"];
+  $("footer").innerHTML = t[nx ? "footer" : "cd.footer"];
+}
+
+async function loadSite(manual) {
+  if (!sites.has(manual.id)) {
+    const res = await fetch(`${manual.base}site.json`);
+    if (!res.ok) throw new Error(`${manual.id}: ${res.status}`);
+    sites.set(manual.id, await res.json());
+  }
+  return sites.get(manual.id);
+}
+
+function renderNotice() {
+  const box = $("notice");
+  box.hidden = !notice;
+  box.innerHTML = notice
+    ? `<p>${esc(tr("loadFail", { file: notice.name, err: notice.err }))}</p>
+      <button class="x" aria-label="${esc(tr("about.close"))}">&#xE711;</button>`
+    : "";
+}
+
+function setNotice(next) {
+  notice = next;
+  renderNotice();
+}
+
+// Show another manual from its start page: query, filters and the open page are dropped.
+// The manual chosen last wins: a later choice, the current manual included, replaces one that is
+// still loading; opening a page or changing the language does not. The choice is stored once it
+// is on screen.
+async function switchManual(id) {
+  const manual = MANUALS[id];
+  if (!manual || !availableManuals(SOURCE).includes(id)) return;
+  const seq = ++switchSeq;
+  setNotice(null);
+  if (manual === MANUAL) { store.set("manual", id); return; }
+  let site;
+  try {
+    site = await loadSite(manual);
+  } catch (e) {
+    if (seq === switchSeq) setNotice({ name: manual.name, err: e.message });
+    return;
+  }
+  if (seq !== switchSeq) return;
+  store.set("manual", id);
+  MANUAL = manual;
+  DATA = site;
+  clearTimeout(timer);
+  $("q").value = "";
+  $("legacy").checked = false;
+  prefixes.clear();
+  document.querySelectorAll("#filters .chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  $("results").scrollTop = 0;
+  $("chapters").scrollTop = 0;
+  goHome();
+  renderManual();
+  renderHome();
+  runSearch();
+  if (!IS_APP && navigator.serviceWorker?.controller) warmChapters();
 }
 
 function filterArea(chip) {
@@ -377,6 +479,8 @@ function noteSection(md, lang) {
 
 async function showReleaseNotes() {
   closeMenus();
+  const seq = ++viewSeq;
+  pending = null;
   current = { file: null, ep: null, terms: [], notes: true };
   setPane("doc");
   const parts = await Promise.all(APP_NOTES.map(async (v) => {
@@ -387,6 +491,8 @@ async function showReleaseNotes() {
     const title = v === `v${APP_VERSION}` && APP_DATE ? `${v} · ${APP_DATE}` : v;
     return `## ${title}\n\n${noteSection(notesCache.get(v), LANG)}`;
   }));
+  if (seq !== viewSeq) return;
+  $("doc").removeAttribute("lang");
   $("welcome").hidden = true;
   $("doc").hidden = false;
   $("doc").innerHTML = `<div class="notes"><h1>${esc(tr("menu.notes"))}</h1>`
@@ -396,6 +502,8 @@ async function showReleaseNotes() {
 }
 
 function goHome() {
+  viewSeq++;
+  pending = null;
   setPane("doc");
   current = { file: null, ep: null, terms: [] };
   $("doc").hidden = true;
@@ -410,12 +518,10 @@ function goHome() {
 function renderChapters() {
   if (!DATA) return;
   const t = I18N[LANG];
-  // First digit of a chapter file is its API area: 0 DOC, 1 DB, 2 OPE, 3 VIEW, 4 POST, 5 design/rating, 6 other.
-  const groups = [["DOC", /^0/], ["DB", /^1/], ["OPE", /^2/], ["VIEW", /^3/], ["POST", /^4/], ["DESIGN", /^5/], ["OTHER", /^6/]];
   const used = new Set();
   const item = (c) => `<li><a href="#" data-file="${esc(c.file)}"${current.file === c.file ? ' class="active"' : ""}>
     <span class="f">${esc(c.file.slice(0, 3))}</span><span>${esc(c.name)}</span></a></li>`;
-  const html = groups.map(([key, re]) => {
+  const html = MANUAL.groups.map(([key, re]) => {
     const list = DATA.chapters.filter((c) => !used.has(c.file) && re.test(c.file));
     list.forEach((c) => used.add(c.file));
     return list.length ? `<div class="group"><h3>${esc(t["group." + key])}</h3><ul>${list.map(item).join("")}</ul></div>` : "";
@@ -428,13 +534,14 @@ function renderChapters() {
 // The body follows the interface language: docs/manual/<lang>/<file> when MIDAS-API has that
 // translation (source.json "translated"), else the canonical Korean chapter. ko is canonical.
 function bodyLang(file) {
-  return LANG !== "ko" && SOURCE?.translated?.[LANG]?.includes(file) ? LANG : "";
+  return MANUAL.id === "nx" && LANG !== "ko" && SOURCE?.translated?.[LANG]?.includes(file) ? LANG : "";
 }
 
 async function chapterHtml(file, lang = "") {
-  const key = lang + "/" + file;
+  const manual = MANUAL;
+  const key = `${manual.id}/${lang}/${file}`;
   if (rendered.has(key)) return rendered.get(key);
-  const res = await fetch(`data/manual/${lang ? lang + "/" : ""}${encodeURIComponent(file)}`);
+  const res = await fetch(`${manual.md}${lang ? lang + "/" : ""}${encodeURIComponent(file)}`);
   if (!res.ok) throw new Error(`${file}: ${res.status}`);
   const md = await res.text();
   const next = createSlugger();
@@ -447,6 +554,11 @@ async function chapterHtml(file, lang = "") {
       return `<h${depth} id="${esc(id)}">${inner}</h${depth}>\n`;
     },
   };
+  // The NX chapters have no local images; the other manual's are relative to its folder.
+  if (manual.id !== "nx") {
+    renderer.image = ({ href, title, text }) =>
+      `<img src="${esc(imageSrc(manual, href))}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ""}>`;
+  }
   const html = DOMPurify.sanitize(new Marked({ gfm: true, renderer }).parse(md));
   rendered.set(key, html);
   return html;
@@ -484,33 +596,54 @@ function reopenChapter(original) {
 }
 
 async function openChapter(file, anchor = "", header = "", { original = false, highlight = true } = {}) {
+  const seq = ++viewSeq;
+  pending = file ? { file, anchor, header: Boolean(header), options: { original, highlight } } : null;
   current.notes = false;
   setPane("doc");
   $("welcome").hidden = true;
   const doc = $("doc");
   doc.hidden = false;
+  if (MANUAL.bodyLang) doc.lang = MANUAL.bodyLang;
+  else doc.removeAttribute("lang");
   if (!file) {
     doc.innerHTML = header;
     current.file = null;
     current.lang = "";
   } else {
     const lang = original ? "" : bodyLang(file);
+    let body;
     try {
-      doc.innerHTML = header + bodyNote(file, lang) + (await chapterHtml(file, lang));
+      body = bodyNote(file, lang) + (await chapterHtml(file, lang));
     } catch (e) {
-      doc.innerHTML = header + `<p class="empty">${esc(tr("loadFail", { file, err: e.message }))}</p>`;
+      body = `<p class="empty">${esc(tr("loadFail", { file, err: e.message }))}</p>`;
     }
+    if (seq !== viewSeq) return;
+    pending = null;
+    doc.innerHTML = header + body;
     current.file = file;
     current.lang = lang;
   }
   renderChapters();
   scrollToAnchor(anchor, highlight);
+  keepAnchor(anchor, seq);
+}
+
+// Images above the target section push it down as they load. Browsers with scroll anchoring
+// correct for that; where the position has not moved, scroll to the section again.
+function keepAnchor(anchor, seq) {
+  const pending = [...$("doc").querySelectorAll("img")].filter((i) => !i.complete);
+  if (!anchor || !pending.length) return;
+  const at = $("content").scrollTop;
+  Promise.all(pending.map((i) => new Promise((done) => { i.onload = i.onerror = done; }))).then(() => {
+    if (seq === viewSeq && $("content").scrollTop === at) scrollToAnchor(anchor, false);
+  });
 }
 
 function scrollToAnchor(anchor, highlight = true) {
   const doc = $("doc");
   doc.querySelectorAll(".target").forEach((el) => el.classList.remove("target"));
   const el = anchor ? document.getElementById(ID_PREFIX + decodeURIComponent(anchor)) : null;
+  el?.closest("details")?.setAttribute("open", "");
   if (el) {
     if (highlight) el.classList.add("target");
     el.scrollIntoView({ block: "start" });
@@ -532,11 +665,11 @@ function onDocClick(e) {
   if (/^(https?:|mailto:)/i.test(href)) { openExternal(href); return; }
   // A translated file links inside its language folder and to canonical-only files with ../.
   // Either way a chapter opens in the interface language when translated, else canonical.
-  const target = resolveManualLink(href, current.lang || "", current.file || "");
-  if (target && SOURCE?.files?.includes(target.file)) {
+  const target = resolveManualLink(href, current.lang || "", current.file || "", MANUAL.repoDir);
+  if (target && manualFiles(SOURCE, MANUAL.id).includes(target.file)) {
     openChapter(target.file, target.anchor);
   } else {
-    const url = new URL(href, `https://repo.invalid/docs/manual/${current.lang ? current.lang + "/" : ""}`);
+    const url = new URL(href, `https://repo.invalid/docs/${MANUAL.repoDir}/${current.lang ? current.lang + "/" : ""}`);
     openExternal(REPO_BLOB + url.pathname + url.hash);
   }
 }
@@ -574,6 +707,7 @@ $("chapters").addEventListener("click", (e) => {
   openChapter(a.dataset.file);
 });
 $("doc").addEventListener("click", onDocClick);
+$("other-manual").addEventListener("click", () => switchManual("civil-designer"));
 $("areas").addEventListener("click", (e) => {
   const b = e.target.closest(".area");
   if (b) filterArea(b.dataset.chip);
@@ -583,7 +717,7 @@ $("about").addEventListener("click", (e) => {
   if (a) { e.preventDefault(); openExternal(a.href); return; }
   if (e.target === $("about")) $("about").close(); // click on the backdrop
 });
-document.querySelector(".bottom").addEventListener("click", (e) => {
+$("footer").addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
   if (a) { e.preventDefault(); openExternal(a.href); }
 });
@@ -595,6 +729,11 @@ const menus = [...document.querySelectorAll("#menubar .menu")];
 let openMenu = null;
 let altAlone = false;
 
+// The manual menu is hidden when there is only one manual; keyboard moves skip it.
+const nextMenu = (menu, step) => {
+  const shown = menus.filter((m) => !m.hidden);
+  return shown[(shown.indexOf(menu) + step + shown.length) % shown.length];
+};
 const menuItems = (menu) => [...menu.querySelectorAll(".menu-pop button")];
 const popOf = (menu) => menu.querySelector(".menu-pop");
 function closeMenus() {
@@ -628,6 +767,7 @@ function runCommand(b) {
       applyLang(b.dataset.lang);
       if (!IS_APP && navigator.serviceWorker?.controller) warmChapters();
       break;
+    case "manual": switchManual(b.dataset.manual); break;
     case "url": openExternal(b.dataset.url); break;
     case "about": renderAbout(); $("about").showModal(); break;
     case "notes": showReleaseNotes(); break;
@@ -639,7 +779,7 @@ function runCommand(b) {
 // Buttons outside the menu bar that run a menu command (help icon, start page tile).
 document.querySelectorAll(".cmd[data-cmd]").forEach((b) => b.addEventListener("click", () => runCommand(b)));
 
-menus.forEach((menu, i) => {
+menus.forEach((menu) => {
   const title = menu.querySelector(".menu-title");
   const pop = popOf(menu);
   title.addEventListener("click", () => {
@@ -656,7 +796,7 @@ menus.forEach((menu, i) => {
     }
     else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
-      menus[(i + (e.key === "ArrowRight" ? 1 : menus.length - 1)) % menus.length].querySelector(".menu-title").focus();
+      nextMenu(menu, e.key === "ArrowRight" ? 1 : -1).querySelector(".menu-title").focus();
     } else if (e.key === "Escape") { closeMenus(); title.blur(); }
   });
   if (!pop) return;
@@ -672,7 +812,7 @@ menus.forEach((menu, i) => {
       items[(at + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
     } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
-      showMenu(menus[(i + (e.key === "ArrowRight" ? 1 : menus.length - 1)) % menus.length], true);
+      showMenu(nextMenu(menu, e.key === "ArrowRight" ? 1 : -1), true);
     } else if (e.key === "Escape" || e.key === "Tab") {
       e.preventDefault();
       closeMenus();
@@ -847,6 +987,7 @@ async function installUpdate() {
   }
 }
 
+$("notice").addEventListener("click", (e) => { if (e.target.closest(".x")) setNotice(null); });
 $("update").addEventListener("click", (e) => {
   const b = e.target.closest("[data-upd]");
   if (!b) return;
@@ -876,17 +1017,27 @@ async function startOffline() {
   if (!navigator.serviceWorker.controller) return;
   warmChapters();
 }
+// The NX chapters are always fetched; the second manual (chapters and images) only while it is
+// the selected one.
 async function warmChapters() {
-  const key = `warm:${APP_VERSION}:${SOURCE?.commit || ""}:${LANG}`;
-  if (!SOURCE?.files || store.get("warm") === key) return;
-  const urls = SOURCE.files.map((f) => `data/manual/${encodeURIComponent(f)}`);
-  for (const f of SOURCE.translated?.[LANG] || []) if (LANG !== "ko") urls.push(`data/manual/${LANG}/${encodeURIComponent(f)}`);
+  if (!SOURCE?.files) return;
+  const nx = SOURCE.files.map((f) => `data/manual/${encodeURIComponent(f)}`);
+  for (const f of SOURCE.translated?.[LANG] || []) if (LANG !== "ko") nx.push(`data/manual/${LANG}/${encodeURIComponent(f)}`);
+  await warm("warm", LANG, nx);
+  if (MANUAL.id === "nx") return;
+  const images = SOURCE.civilDesigner.images.map((f) => `${MANUAL.md}images/${encodeURIComponent(f)}`);
+  const chapters = manualFiles(SOURCE, MANUAL.id).map((f) => MANUAL.md + encodeURIComponent(f));
+  await warm(`warm.${MANUAL.id}`, MANUAL.id, [`${MANUAL.base}site.json`, ...chapters, ...images]);
+}
+async function warm(slot, what, urls) {
+  const key = `warm:${APP_VERSION}:${SOURCE.commit || ""}:${what}`;
+  if (store.get(slot) === key) return;
   let failed = false;
   for (let i = 0; i < urls.length; i += 4) {
     const res = await Promise.all(urls.slice(i, i + 4).map((u) => fetch(u).then((r) => r.ok).catch(() => false)));
     if (res.includes(false)) failed = true;
   }
-  if (!failed) store.set("warm", key);
+  if (!failed) store.set(slot, key);
 }
 
 if (!IS_APP) document.querySelectorAll('[data-cmd="update"], [data-cmd="autoCheck"]').forEach((b) => b.remove());
@@ -898,6 +1049,7 @@ Promise.all([
   fetch("data/app.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
 ])
   .then(([site, source, app]) => {
+    sites.set("nx", site);
     DATA = site;
     SOURCE = source;
     APP_VERSION = app?.version || "";
@@ -905,6 +1057,7 @@ Promise.all([
     APP_NOTES = app?.notes || [];
     renderSource();
     renderChapters();
+    renderManual();
     renderHome();
     runSearch();
     $("q").focus();
@@ -912,5 +1065,8 @@ Promise.all([
     hideSplashSoon();
     if (IS_APP && autoCheckOn()) setTimeout(() => checkUpdate(false), 3000);
     if (!IS_APP) startOffline();
+    // Reopen the manual used last. It stays stored if it cannot be loaded this time.
+    const saved = store.get("manual");
+    if (saved && saved !== MANUAL.id) switchManual(saved);
   })
   .catch(() => { $("meta").textContent = tr("meta.dataFail"); hideSplash(); });

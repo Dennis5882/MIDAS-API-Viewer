@@ -56,6 +56,8 @@ writeFileSync(indexFile, html.replace("</head>", `${head}\n</head>`));
 
 // Every file except the chapter bodies is cached when the worker installs; chapters are
 // cached as they are read (the page also fetches the ones for its language in the background).
+// The Civil Designer manual is treated like chapter bodies, images included: fetched once it
+// is selected.
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -64,7 +66,7 @@ const files = [];
     else files.push(relative(out, p).split("\\").join("/"));
   }
 })(out);
-const shell = files.filter((f) => !f.startsWith("data/manual/")).sort();
+const shell = files.filter((f) => !/^data\/(manual|civil-designer)\//.test(f)).sort();
 
 // The cache name changes whenever any file changes, so a new deploy replaces the old copy.
 const hash = createHash("sha256");

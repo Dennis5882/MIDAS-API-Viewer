@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 (2026-12-30)
+
+Release notes: [docs/release_notes/v0.5.0.md](docs/release_notes/v0.5.0.md)
+
+- Second manual, midas Civil Designer (Simplified Chinese), chosen from a menu in the header. Search,
+  chapters, filters and Base URL belong to the current manual only (src/manuals.js).
+- `npm run sync` copies docs/civil-designer/ into src/data/civil-designer/ when the MIDAS-API
+  checkout has it; without it the app offers the NX manual only.
+- The web version fetches the Civil Designer files once that manual is selected.
+
 ## 0.4.0 (2026-12-19)
 
 Release notes: [docs/release_notes/v0.4.0.md](docs/release_notes/v0.4.0.md)

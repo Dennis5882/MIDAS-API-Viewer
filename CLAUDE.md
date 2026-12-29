@@ -11,6 +11,9 @@ Windows 데스크톱 앱**입니다. Tauri 2 + 순수 HTML/CSS/ES 모듈(번들�
   `docs/index/site.json`과 `docs/manual/*.md`를 `src/data/`로 복사한다. `src/data/`와
   `src/vendor/`는 생성물이며 gitignore 대상이다. 매뉴얼 내용의 오류는 여기서 고치지 않고
   MIDAS-API에서 고친다.
+- 두 번째 매뉴얼 midas Civil Designer(중국어 간체만)는 `docs/civil-designer/`가 있으면
+  `src/data/civil-designer/`로 따로 복사하고, 없으면 앱이 NX 매뉴얼만 보여준다. 매뉴얼별 차이는
+  `src/manuals.js`에 모으며, 두 매뉴얼의 검색 결과·챕터·필터를 섞지 않는다.
 - `src/slug.js`는 MIDAS-API `scripts/manual_sync/build_index.py`의 `slug()`·`anchor()`와 같은
   규칙이어야 한다. `site.json`의 `file#anchor` 링크가 이 규칙으로 만든 헤딩 id를 가리키기 때문이다.
   `npm run check`와 `scripts/render-anchors.test.mjs`가 어긋남을 잡는다.

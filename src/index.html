@@ -18,6 +18,13 @@
     <div class="menu">
       <button class="menu-title home" role="menuitem" data-cmd="home" data-i18n-title="menu.homeTip"><i class="ico" aria-hidden="true">&#xE80F;</i></button>
     </div>
+    <div class="menu" id="manual-menu" hidden>
+      <button class="menu-title manual" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n-title="menu.manual"><span class="full" id="manual-name"></span><span class="short" id="manual-short"></span><i class="drop" aria-hidden="true"></i></button>
+      <div class="menu-pop" role="menu" hidden>
+        <button role="menuitemradio" data-cmd="manual" data-manual="nx" aria-checked="true"><span>Gen NX · Civil NX</span></button>
+        <button role="menuitemradio" data-cmd="manual" data-manual="civil-designer" aria-checked="false"><span>Civil Designer (简体中文)</span></button>
+      </div>
+    </div>
     <div class="menu">
       <button class="menu-title" role="menuitem" aria-haspopup="true" aria-expanded="false" data-i18n="menu.view"></button>
       <div class="menu-pop" role="menu" hidden>
@@ -56,6 +63,7 @@
 </header>
 
 <div class="update" id="update" role="status" aria-live="polite" hidden></div>
+<div class="update notice" id="notice" role="alert" hidden></div>
 
 <dialog class="about" id="about">
   <h2>MIDAS API Manual Viewer</h2>
@@ -80,11 +88,12 @@
       <div class="filters" id="filters">
         <button class="chip" data-prefix="DB" aria-pressed="false">DB</button>
         <button class="chip" data-prefix="OPE" aria-pressed="false">OPE</button>
+        <button class="chip" data-prefix="OPRT" aria-pressed="false" hidden>OPRT</button>
         <button class="chip" data-prefix="DOC" aria-pressed="false">DOC</button>
         <button class="chip" data-prefix="VIEW" aria-pressed="false">VIEW</button>
         <button class="chip" data-prefix="POST" aria-pressed="false">POST</button>
         <button class="chip" data-prefix="DESIGN RATING" aria-pressed="false">DESIGN</button>
-        <label class="legacy"><input type="checkbox" id="legacy"> <span data-i18n="legacy"></span></label>
+        <label class="legacy" id="legacy-box"><input type="checkbox" id="legacy"> <span data-i18n="legacy"></span></label>
       </div>
     </div>
     <nav class="tabs" role="tablist">
@@ -101,11 +110,11 @@
     <div class="welcome" id="welcome">
       <div class="tiles-top">
         <section class="tile hero">
-          <h1 data-i18n="welcome.title"></h1>
-          <p class="lead" data-i18n="welcome.body"></p>
+          <h1 id="hero-title"></h1>
+          <p class="lead" id="hero-lead" data-i18n="welcome.body"></p>
           <button class="cmd hero-go" data-cmd="search"><span data-i18n="home.start"></span> <kbd>Ctrl+K</kbd> ›</button>
         </section>
-        <section class="tile plain">
+        <section class="tile plain" id="how">
           <h2 data-i18n="home.how"></h2>
           <ol class="steps">
             <li data-i18n-html="home.step1"></li>
@@ -117,15 +126,17 @@
 
       <h2 class="sr" data-i18n="home.areas"></h2>
       <div class="areas" id="areas"></div>
+      <button class="other-manual" id="other-manual" hidden>Civil Designer (简体中文) ›</button>
 
       <section class="tile plain basics">
         <h2 data-i18n="home.api"></h2>
         <dl class="api-basics">
           <dt>Base URL</dt>
-          <dd><code>https://moa-engineers.midasit.com:443/gen</code> <span data-i18n="home.gen"></span><br>
+          <dd id="base-nx"><code>https://moa-engineers.midasit.com:443/gen</code> <span data-i18n="home.gen"></span><br>
               <code>https://moa-engineers.midasit.com:443/civil</code> <span data-i18n="home.civil"></span></dd>
+          <dd id="base-other" hidden><code></code></dd>
           <dt data-i18n="home.headers"></dt>
-          <dd><code>MAPI-Key: &lt;<span data-i18n="home.key"></span>&gt;</code><br>
+          <dd><code>MAPI-Key: &lt;<span id="key-note"></span>&gt;</code><br>
               <code>Content-Type: application/json</code></dd>
           <dt data-i18n="home.request"></dt>
           <dd data-i18n="home.requestBody"></dd>
@@ -137,7 +148,7 @@
   </section>
 </main>
 
-<footer class="bottom" data-i18n-html="footer"></footer>
+<footer class="bottom" id="footer"></footer>
 
 <script type="module" src="app.js"></script>
 </body>

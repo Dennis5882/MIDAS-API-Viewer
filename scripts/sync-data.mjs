@@ -1,4 +1,5 @@
-// Copies the manual data from a MIDAS-API checkout into src/data/ and the
+// Copies the manual data from a MIDAS-API checkout into src/data/ (the Civil Designer manual,
+// when the checkout has it, into src/data/civil-designer/) and the
 // browser builds of marked and DOMPurify into src/vendor/.
 //
 // Source repo path: $MIDAS_API_REPO, or ../MIDAS-API next to this project.
@@ -44,6 +45,22 @@ for (const [lang, list] of Object.entries(translations)) {
   translated[lang] = have;
 }
 
+// Civil Designer manual: docs/civil-designer/ (site.json, chapters, images). An older checkout
+// does not have it; the app then offers the NX manual only.
+const designer = join(repo, "docs", "civil-designer");
+let civilDesigner = null;
+if (existsSync(join(designer, "site.json"))) {
+  const to = join(data, "civil-designer");
+  const names = (dir, re) => existsSync(dir)
+    ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isFile() && re.test(d.name)).map((d) => d.name).sort()
+    : [];
+  civilDesigner = { files: names(designer, /\.md$/), images: names(join(designer, "images"), /\.(png|jpe?g|gif|webp)$/i) };
+  mkdirSync(join(to, "images"), { recursive: true });
+  cpSync(join(designer, "site.json"), join(to, "site.json"));
+  for (const f of civilDesigner.files) cpSync(join(designer, f), join(to, f));
+  for (const f of civilDesigner.images) cpSync(join(designer, "images", f), join(to, "images", f));
+}
+
 const git = (...args) => {
   try {
     return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
@@ -55,9 +72,10 @@ const source = {
   repo: "Dennis5882/MIDAS-API",
   commit: git("rev-parse", "HEAD"),
   date: git("log", "-1", "--format=%cs"),
-  dirty: Boolean(git("status", "--porcelain", "--", "docs/manual", "docs/index/site.json")),
+  dirty: Boolean(git("status", "--porcelain", "--", "docs/manual", "docs/index/site.json", "docs/civil-designer")),
   files,
   translated,
+  civilDesigner,
 };
 writeFileSync(join(data, "source.json"), JSON.stringify(source, null, 2) + "\n");
 
@@ -90,6 +108,8 @@ cpSync(join(modules, "dompurify", "dist", "purify.es.mjs"), join(vendor, "purify
 console.log(
   `Synced ${files.length} manual files` +
     Object.entries(translated).map(([l, f]) => `, ${l} ${f.length}`).join("") +
-    ` and site.json from ${repo}` +
+    ` and site.json` +
+    (civilDesigner ? `, Civil Designer ${civilDesigner.files.length} files and ${civilDesigner.images.length} images` : ", no Civil Designer manual") +
+    ` from ${repo}` +
     (source.commit ? ` @ ${source.commit.slice(0, 7)} (${source.date})${source.dirty ? " + uncommitted changes" : ""}` : ""),
 );

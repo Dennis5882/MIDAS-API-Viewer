@@ -8,9 +8,12 @@ import { anchorsOf, createSlugger } from "../src/slug.js";
 
 const dir = new URL("../src/data/manual/", import.meta.url);
 
-// Canonical chapters plus every translated folder (src/data/manual/<lang>/).
+// Canonical chapters plus every translated folder (src/data/manual/<lang>/), and the Civil
+// Designer chapters when synced.
 const manualFiles = () => {
   const out = [];
+  const designer = new URL("../src/data/civil-designer/", import.meta.url);
+  if (existsSync(designer)) for (const f of readdirSync(designer)) if (f.endsWith(".md")) out.push(new URL(f, designer));
   for (const d of readdirSync(dir, { withFileTypes: true })) {
     if (d.isFile() && d.name.endsWith(".md")) out.push(new URL(d.name, dir));
     else if (d.isDirectory()) {

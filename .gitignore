@@ -13,3 +13,6 @@ src-tauri/gen/
 # Local copies of built executables for sharing
 dist/
 web-dist/
+
+# Source material kept on this PC only
+/docs/archive/
