@@ -48,6 +48,7 @@ function element() {
     getBoundingClientRect: () => ({ top: 0, left: 0, width: 400 }),
     focus() {}, select() {}, remove() {}, showModal() {}, close() {},
     closest: () => null, scrollIntoView() {},
+    append(...nodes) { this.nodes = nodes; },
   };
 }
 
@@ -203,6 +204,20 @@ for (const [what, act] of [
     assert.doesNotMatch(app.$("doc").innerHTML, /NX /);
   });
 }
+
+test("NX server addresses: China first in Simplified Chinese only, also after a language change", { skip }, async () => {
+  const app = await start({ stored: { lang: "zh-CN" } });
+  const order = () => app.$("base-nx").nodes;
+  const global = app.$("base-global");
+  const china = app.$("base-cn");
+  assert.deepEqual(order(), [china, global]);
+  for (const lang of ["ko", "en", "zh-TW"]) {
+    app.language(lang);
+    assert.equal(order()[0], global, lang);
+    app.language("zh-CN");
+    assert.equal(order()[0], china, lang);
+  }
+});
 
 test("the stored manual is reopened; if it fails to load, NX shows with a notice", { skip }, async () => {
   const ok = await start({ stored: { manual: "civil-designer" } });

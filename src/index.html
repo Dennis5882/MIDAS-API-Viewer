@@ -132,8 +132,18 @@
         <h2 data-i18n="home.api"></h2>
         <dl class="api-basics">
           <dt>Base URL</dt>
-          <dd id="base-nx"><code>https://moa-engineers.midasit.com:443/gen</code> <span data-i18n="home.gen"></span><br>
-              <code>https://moa-engineers.midasit.com:443/civil</code> <span data-i18n="home.civil"></span></dd>
+          <dd id="base-nx">
+            <div class="region" id="base-global">
+              <div class="region-name" data-i18n="home.global"></div>
+              <code>https://moa-engineers.midasit.com:443/gen</code> <span data-i18n="home.gen"></span><br>
+              <code>https://moa-engineers.midasit.com:443/civil</code> <span data-i18n="home.civil"></span>
+            </div>
+            <div class="region" id="base-cn">
+              <div class="region-name" data-i18n="home.china"></div>
+              <code>https://moa-engineers.midasit.cn:443/gen</code> <span data-i18n="home.gen"></span><br>
+              <code>https://moa-engineers.midasit.cn:443/civil</code> <span data-i18n="home.civil"></span>
+            </div>
+          </dd>
           <dd id="base-other" hidden><code></code></dd>
           <dt data-i18n="home.headers"></dt>
           <dd><code>MAPI-Key: &lt;<span id="key-note"></span>&gt;</code><br>

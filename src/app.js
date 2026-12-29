@@ -34,6 +34,8 @@ const I18N = {
     "home.api": "MIDAS API 기본",
     "home.gen": "Gen NX",
     "home.civil": "Civil NX",
+    "home.global": "해외",
+    "home.china": "중국",
     "home.headers": "요청 헤더",
     "home.key": "NX 앱에서 발급받은 키",
     "home.request": "요청 형식",
@@ -70,6 +72,8 @@ const I18N = {
     "home.api": "MIDAS API basics",
     "home.gen": "Gen NX",
     "home.civil": "Civil NX",
+    "home.global": "International",
+    "home.china": "China",
     "home.headers": "Request headers",
     "home.key": "key issued in the NX app",
     "home.request": "Requests",
@@ -106,6 +110,8 @@ const I18N = {
     "home.api": "MIDAS API 基本資訊",
     "home.gen": "Gen NX",
     "home.civil": "Civil NX",
+    "home.global": "國際",
+    "home.china": "中國大陸",
     "home.headers": "請求標頭",
     "home.key": "在 NX 程式中取得的金鑰",
     "home.request": "請求格式",
@@ -142,6 +148,8 @@ const I18N = {
     "home.api": "MIDAS API 基本信息",
     "home.gen": "Gen NX",
     "home.civil": "Civil NX",
+    "home.global": "海外",
+    "home.china": "中国",
     "home.headers": "请求头",
     "home.key": "在 NX 软件中获取的密钥",
     "home.request": "请求格式",
@@ -392,6 +400,9 @@ function renderManual() {
   $("how").parentElement.classList.toggle("single", !nx);
   $("other-manual").hidden = !(nx && LANG === "zh-CN" && offered.includes("civil-designer"));
   $("base-nx").hidden = !nx;
+  // China first in Simplified Chinese. The nodes move, so reading order follows too.
+  const regions = [$("base-global"), $("base-cn")];
+  $("base-nx").append(...(LANG === "zh-CN" ? regions.reverse() : regions));
   $("base-other").hidden = nx;
   $("base-other").querySelector("code").textContent = nx ? "" : DATA.baseUrl;
   $("key-note").textContent = t[nx ? "home.key" : "cd.key"];

@@ -233,6 +233,9 @@ button, select { font: inherit; color: var(--text); }
 .api-basics dt { color: var(--muted); }
 .api-basics dd { margin: 0; line-height: 1.8; }
 .api-basics dd span { color: var(--muted); font-size: 12px; margin-left: 8px; }
+.api-basics dd code { overflow-wrap: anywhere; }
+.region + .region { margin-top: 8px; }
+.region-name { color: var(--muted); font-size: 12px; font-weight: 600; }
 .home-meta { margin: 10px 0 0; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 
 /* endpoint detail */

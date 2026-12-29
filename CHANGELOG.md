@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 (2026-12-30)
+
+Release notes: [docs/release_notes/v0.5.1.md](docs/release_notes/v0.5.1.md)
+
+- NX start page: Base URL lists the international and the China servers (Gen NX, Civil NX each);
+  China comes first when the interface is in Simplified Chinese.
+- First installer release since 0.4.0, so its release notes include the 0.5.0 changes.
+
 ## 0.5.0 (2026-12-30)
 
 Release notes: [docs/release_notes/v0.5.0.md](docs/release_notes/v0.5.0.md)
