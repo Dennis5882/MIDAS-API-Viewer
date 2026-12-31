@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 (2026-12-31)
+
+Release notes: [docs/release_notes/v0.5.2.md](docs/release_notes/v0.5.2.md)
+
+- Manual data: midas Civil Designer corrections confirmed with the provider (delete warnings for
+  /DB/SPAN and /DB/MEMB, /POST/TABLE, /DB/MODULE, /DB/DCOD, /DB/LCOM). No app code changes.
+
 ## 0.5.1 (2026-12-30)
 
 Release notes: [docs/release_notes/v0.5.1.md](docs/release_notes/v0.5.1.md)
